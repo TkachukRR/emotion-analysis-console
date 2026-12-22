@@ -366,6 +366,12 @@ ul {
   gap: 8px;
 }
 
+.live-time {
+  color: var(--color-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
 .answer-status:not(:empty) {
   color: var(--color-ink);
   font-size: 14px;

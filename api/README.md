@@ -17,9 +17,9 @@ Errors are `{ error }`: 400 `bad-request`, 403 `forbidden-origin`, 413 `too-larg
 
 ## Limits
 
-- 5 messages a minute from one IP address (approximate, counted per Cloudflare location).
-- 150 analyses a day for the whole site, counted in a Durable Object. It keeps the free plan's 10,000 neurons a day from running out.
-- Only the published page's origin is served. This stops other websites, not scripts; the daily cap covers those.
+- 15 answers a minute from one IP address (approximate, counted per Cloudflare location).
+- 8,000 neurons (Cloudflare's unit of AI work) a day for the whole site, counted in a Durable Object with a rounded-up estimate per answer: 20 for a text, 40 with voice, 15 more with a picture. That is about 145 phrases with voice and a picture or 400 written answers, and it stays under the free plan's 10,000.
+- Only the published page's origin is served. This stops other websites, not scripts; the daily budget covers those.
 
 Recordings, pictures and conversations are not stored or logged by the Worker.
 

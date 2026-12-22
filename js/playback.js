@@ -38,7 +38,8 @@ function pause() {
   showControls();
 }
 
-function restart() {
+/** Plays the session from the beginning. */
+export function startDemo() {
   clearTimeout(timer);
   next = 0;
   chat.replaceChildren();
@@ -73,10 +74,10 @@ export function setUpDemo(onStart) {
     if (timer) return pause();
     if (next < LINES.length) return step();
     onStart();
-    restart();
+    startDemo();
   });
   restartButton.addEventListener('click', () => {
-    restart();
+    startDemo();
     playButton.focus();
   });
 }

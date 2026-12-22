@@ -4,7 +4,7 @@
 
 Front-end of a console for real-time emotion analysis during a conversation with an AI therapist. The page shows the user's live camera and microphone input next to panels with facial, voice and text emotion scores, personality and character profiles, and the AI therapist's communication model.
 
-You write or record an answer; AI models score the face, the voice and the words, and HelenAI replies. When the AI service is unavailable, the page says so and offers a scripted demo, marked "Sample data".
+You talk or write; AI models score the face, the voice and the words, and HelenAI replies. When the AI service is unavailable, the page says so and offers a scripted demo, marked "Sample data".
 
 I first built this as a front-end only, and later an acquaintance connected it to voice and video emotion-recognition models of their own. The AI in this repository is a separate, newer part. The trait, personality and character panels are always sample content.
 
@@ -12,12 +12,13 @@ I first built this as a front-end only, and later an acquaintance connected it t
 
 ## Features
 
-- **Live AI**: a text or up to 10 seconds of voice, plus one camera picture if the camera is on, goes to a small proxy ([api/](api/README.md)) and on to models on Cloudflare Workers AI. Without a camera or microphone those panels stay empty instead of showing invented numbers.
-- **Limits**: 5 answers a minute per visitor and 150 a day for the whole site, so the free plan is never exceeded.
-- **Fallback**: if the service is down or the daily limit is used up, the page shows "Service unavailable" and a "Run demo" button.
+- **Live AI, hands-free**: press "Start live session" once and talk. After a second of silence the phrase, with one camera picture, goes to a small proxy ([api/](api/README.md)) and on to models on Cloudflare Workers AI. Without a camera or microphone those panels stay empty instead of showing invented numbers.
+- **Silence is not analysed**: the page measures the room's noise and sends only what stands out from it for long enough to be speech. It also stops listening while its tab is in the background.
+- **Limits**: a live session lasts up to 10 minutes, with a countdown; then the camera and microphone turn off and the demo starts. The proxy accepts 15 answers a minute per visitor and keeps a daily budget for the whole site, below the free plan's allowance.
+- **Fallback**: if the service is down or the daily limit is used up, the page shows "Service unavailable" and a "Run demo" button. If the limit runs out during a conversation, the demo takes over by itself.
 - **Demo session**: the conversation plays line by line, and after each line of the patient the facial, voice and text scores, the AI therapist's state model and the state corner of the chart change. Pause, Continue and Restart are always at hand.
 - **State emotions are calculated**, not stored: each one is the median of the facial, voice and text scores available.
-- **Camera and microphone on request**: nothing starts until you press "Turn on camera and microphone"; nothing leaves the browser until you press "Send" or "Record", and "Turn off" stops the streams.
+- **Camera and microphone on request**: nothing starts and nothing leaves the browser until you press the start button or "Send", and "Turn off" stops the streams.
 - **Live camera preview** via `navigator.mediaDevices.getUserMedia({ video: true })`. Without a camera, or when access is denied, the box says so instead of staying empty; the same goes for the microphone.
 - **Live voice waveform**: the microphone stream goes through the Web Audio API (`AnalyserNode`) and is drawn on a `<canvas>` with `requestAnimationFrame`.
 - **Clear scores**: "Live AI" and "Sample data" labels, a percentage on every bar and a legend; colour marks the two highest scores of a list (green for the patient, red for the AI therapist).
@@ -65,7 +66,8 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `styles.css`: layout, panels, motion
 - `js/sample-session.js`: the scripted lines and scores
 - `js/main.js`: chooses between the live AI and the demo
-- `js/live.js`, `js/recorder.js`, `js/service.js`: the live conversation, WAV recording and calls to the proxy
+- `js/live.js`, `js/countdown.js`, `js/service.js`: the live conversation, its time limit and calls to the proxy
+- `js/listener.js`, `js/speech-detector.js`, `js/capture-worklet.js`, `js/wav.js`: finding phrases in the microphone's sound and turning them into WAV
 - `js/playback.js`: the demo: play, pause, restart
 - `js/panels.js`: the transcript and score panels
 - `api/`: the proxy
@@ -74,7 +76,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 
 ## Quality checks
 
-`.github/workflows/quality.yml` runs on every pull request and push to `main`: the proxy's unit tests, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
+`.github/workflows/quality.yml` runs on every pull request and push to `main`: the unit tests of the proxy and the speech detector, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
 
 ## Architecture decisions
 
