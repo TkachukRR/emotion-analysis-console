@@ -1,0 +1,1 @@
+[@vladmandic/face-api](https://www.npmjs.com/package/@vladmandic/face-api) 1.7.15, MIT ([LICENSE](LICENSE)): the unchanged browser build and the three models that `js/face.js` uses. They are copied here so that no other site is asked for them.

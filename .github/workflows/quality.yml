@@ -1,7 +1,7 @@
 name: Quality
 
 # Static markup, no build step. `api` runs the unit tests of the proxy and of
-# the page's speech detector (Node's own test runner, no packages). `audits`: a gitleaks secret scan, then
+# the page's scripts (Node's own test runner, no packages). `audits`: a gitleaks secret scan, then
 # Lighthouse (performance, accessibility, best practices, SEO) and pa11y
 # (WCAG 2.2 AA with axe and HTML_CodeSniffer) on the page served from
 # the repository root. Each audit still runs when the one before it fails.

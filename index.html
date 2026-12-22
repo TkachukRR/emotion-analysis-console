@@ -19,7 +19,7 @@
           <div class="mode">
             <p class="service" id="serviceStatus" role="status"></p>
             <p class="note-demo"><strong class="badge">Sample data</strong> The scores, profiles and conversation are scripted. Only the camera and the voice waveform are live, once you turn them on.</p>
-            <p class="note-live"><strong class="badge badge--live">Live AI</strong> AI models score your face, voice and words and answer as HelenAI. Panels marked “Sample” stay scripted.</p>
+            <p class="note-live"><strong class="badge badge--live">Live AI</strong> AI models score your face, voice and words, and HelenAI answers. Panels marked “Sample” stay scripted.</p>
           </div>
           <div class="session" role="group" aria-label="Session">
             <button class="button" id="sessionPlay" type="button">Run demo</button>
@@ -44,7 +44,7 @@
               <div class="media-start" id="mediaStart">
                 <button class="button" id="mediaOn" type="button"><span class="note-live">Start live session</span><span class="note-demo">Turn on camera and microphone</span></button>
                 <p class="note-demo">The picture and sound stay in your browser.</p>
-                <p class="note-live">Live session: up to 10 minutes. The camera and microphone turn on, and each phrase goes to the AI after you pause.</p>
+                <p class="note-live">Live session: up to 10 minutes. Each phrase goes to the AI after you pause; your face is scored in the browser.</p>
               </div>
               <p class="media-status" id="videoStatus" role="status"></p>
               <button class="button button--small" id="mediaOff" type="button" hidden>Turn off</button>
@@ -81,7 +81,7 @@
                   <button class="button" id="answerSend" type="submit">Send</button>
                 </div>
                 <p class="answer-status" id="answerStatus" role="status"></p>
-                <p class="answer-notice" id="answerNotice">This analyses your emotions. During a live session every phrase you say, with one camera picture, goes to Cloudflare Workers AI; silence does not. “Send” passes your written words, and a picture if the camera is on. This site stores none of it. The scores are guesses, and this is a demo, not therapy: leave out anything private.</p>
+                <p class="answer-notice" id="answerNotice">This analyses your emotions. During a live session every phrase you say goes to Cloudflare Workers AI; silence does not. “Send” passes your written words. Your face is scored in the browser; only if that fails does a picture go with each answer. This site stores none of it. The scores are guesses, and this is a demo, not therapy: leave out anything private.</p>
               </form>
           </section>
 

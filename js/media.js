@@ -84,6 +84,9 @@ const PICTURE_WIDTH = 384;
 /** The microphone's stream while it is on, otherwise null. */
 export const microphoneStream = () => microphone;
 
+/** The camera's preview while it is on, otherwise null. */
+export const cameraVideo = () => (video.hidden ? null : video);
+
 /** Whether the camera, the microphone or both are on. */
 export const mediaOn = () => streams.length > 0;
 

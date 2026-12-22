@@ -5,7 +5,7 @@ A small Cloudflare Worker between the page and the models on [Workers AI](https:
 | Step | Model | Input |
 |---|---|---|
 | Speech to text | `whisper-large-v3-turbo` | the recording |
-| Scores for face, voice, text and the therapist's manner | `clef-omni` | the picture, the recording and the conversation |
+| Scores for face, voice, text and the therapist's manner | `clef-omni` | the recording, the conversation and, if sent, the picture |
 | The therapist's reply | `gemma-4-26b-a4b-it` | the conversation |
 
 ## Routes
@@ -18,7 +18,7 @@ Errors are `{ error }`: 400 `bad-request`, 403 `forbidden-origin`, 413 `too-larg
 ## Limits
 
 - 15 answers a minute from one IP address (approximate, counted per Cloudflare location).
-- 8,000 neurons (Cloudflare's unit of AI work) a day for the whole site, counted in a Durable Object with a rounded-up estimate per answer: 20 for a text, 40 with voice, 15 more with a picture. That is about 145 phrases with voice and a picture or 400 written answers, and it stays under the free plan's 10,000.
+- 8,000 neurons (Cloudflare's unit of AI work) a day for the whole site, counted in a Durable Object with a rounded-up estimate per answer: 20 for a text, 40 with voice, 15 more with a picture. The page scores faces itself and sends a picture only when it cannot, so that is about 200 spoken phrases or 400 written answers. It stays under the free plan's 10,000.
 - Only the published page's origin is served. This stops other websites, not scripts; the daily budget covers those.
 
 Recordings, pictures and conversations are not stored or logged by the Worker.

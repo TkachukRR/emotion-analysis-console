@@ -10,9 +10,21 @@ I first built this as a front-end only, and later an acquaintance connected it t
 
 **Live demo:** https://tkachukrr.github.io/emotion-analysis-console/ (camera and microphone are optional and start only from a button)
 
+## What is real and what is sample
+
+| Panel | Live session | Demo |
+|---|---|---|
+| Facial emotions | scored in your browser | sample |
+| Voice and text emotions, transcript, HelenAI's replies, State Therapist model | AI models on Cloudflare Workers AI | sample |
+| State emotions (median) | calculated from the three above | calculated |
+| Trait emotions, Personality Profile, Character, Core Therapist model | sample | sample |
+
+The scores are the models' guesses, not a diagnosis.
+
 ## Features
 
-- **Live AI, hands-free**: press "Start live session" once and talk. After a second of silence the phrase, with one camera picture, goes to a small proxy ([api/](api/README.md)) and on to models on Cloudflare Workers AI. Without a camera or microphone those panels stay empty instead of showing invented numbers.
+- **Live AI, hands-free**: press "Start live session" once and talk. After a second of silence the phrase goes to a small proxy ([api/](api/README.md)) and on to models on Cloudflare Workers AI. Without a camera or microphone those panels stay empty instead of showing invented numbers.
+- **The face is scored in the browser**, about once a second, with [face-api](vendor/face-api/README.md); the camera's pictures stay on the device. If the library cannot run there, one picture goes to the AI with each phrase instead. "Attention" is how straight the face is turned to the camera.
 - **Silence is not analysed**: the page measures the room's noise and sends only what stands out from it for long enough to be speech. It also stops listening while its tab is in the background.
 - **Limits**: a live session lasts up to 10 minutes, with a countdown; then the camera and microphone turn off and the demo starts. The proxy accepts 15 answers a minute per visitor and keeps a daily budget for the whole site, below the free plan's allowance.
 - **Fallback**: if the service is down or the daily limit is used up, the page shows "Service unavailable" and a "Run demo" button. If the limit runs out during a conversation, the demo takes over by itself.
@@ -48,6 +60,7 @@ Lighthouse: accessibility 0.89 → 1.00, best practices 0.93 → 1.00, SEO 0.90 
 
 - HTML5, CSS3 (nested CSS, Google Fonts: Rubik)
 - Vanilla JavaScript, ES modules: MediaDevices API, Web Audio API, Canvas 2D
+- Face: [@vladmandic/face-api](https://www.npmjs.com/package/@vladmandic/face-api) 1.7.15 (MIT), copied to `vendor/` and loaded only when a live session starts
 - Back end: a Cloudflare Worker with Workers AI (`clef-omni`, `whisper-large-v3-turbo`, `gemma-4-26b-a4b-it`)
 
 ## Run locally
@@ -67,6 +80,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `js/sample-session.js`: the scripted lines and scores
 - `js/main.js`: chooses between the live AI and the demo
 - `js/live.js`, `js/countdown.js`, `js/service.js`: the live conversation, its time limit and calls to the proxy
+- `js/face.js`: face scores in the browser
 - `js/listener.js`, `js/speech-detector.js`, `js/capture-worklet.js`, `js/wav.js`: finding phrases in the microphone's sound and turning them into WAV
 - `js/playback.js`: the demo: play, pause, restart
 - `js/panels.js`: the transcript and score panels
@@ -76,7 +90,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 
 ## Quality checks
 
-`.github/workflows/quality.yml` runs on every pull request and push to `main`: the unit tests of the proxy and the speech detector, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
+`.github/workflows/quality.yml` runs on every pull request and push to `main`: the unit tests of the proxy and the page, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
 
 ## Architecture decisions
 
