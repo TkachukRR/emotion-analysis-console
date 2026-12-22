@@ -30,6 +30,7 @@ The scores are the models' guesses, not a diagnosis.
 - **Limits**: a live session lasts up to 10 minutes, with a countdown; then the camera and microphone turn off and the demo starts. The proxy accepts 15 answers a minute per visitor and keeps a daily budget for the whole site, below the free plan's allowance.
 - **Fallback**: if the service is down or the daily limit is used up, the page shows "Service unavailable" and a "Run demo" button. If the limit runs out during a conversation, the demo takes over by itself.
 - **Demo session**: the conversation plays line by line, and after each line of the patient the facial, voice and text scores, the AI therapist's state model and the state corner of the chart change. Pause, Continue and Restart are always at hand.
+- **Changes are easy to see**: when a score changes, the previous one stays under the new one and fades within four seconds, on the bars and on the chart. Not with "reduce motion" on.
 - **State emotions are calculated**, not stored: each one is the median of the facial, voice and text scores available.
 - **Camera and microphone on request**: nothing starts and nothing leaves the browser until you press the start button or "Send", and "Turn off" stops the streams.
 - **Live camera preview** via `navigator.mediaDevices.getUserMedia({ video: true })`. Without a camera, or when access is denied, the box says so instead of staying empty; the same goes for the microphone.
@@ -87,7 +88,8 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `js/panels.js`: the transcript and score panels
 - `api/`: the proxy
 - `js/i18n.js`, `js/i18n/`: the language switch and the translations; the English text is the key
-- `js/correlation.js`: the correlation chart
+- `js/correlation.js`: the correlation chart; its state corner follows the strongest emotion, the other three belong to sample panels
+- `js/motion.js`: how the previous scores fade
 - `js/media.js`: camera and microphone
 
 ## Quality checks

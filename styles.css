@@ -430,6 +430,8 @@ ul {
 }
 
 .result {
+  --fill: var(--color-bar);
+
   display: grid;
   grid-template-columns: minmax(0, 10.2em) minmax(0, 1fr) 2.6em;
   align-items: center;
@@ -441,6 +443,7 @@ ul {
   }
 
   .scale {
+    position: relative;
     height: 14px;
     overflow: hidden;
     border-radius: 4px;
@@ -449,8 +452,21 @@ ul {
 
   .progress {
     height: 100%;
-    background: var(--color-bar);
+    background: var(--fill);
     transition: width 0.8s ease-out, background-color 0.4s;
+  }
+
+  /* Visible only while js/panels.js fades it. The colours have the opacity. */
+  .previous {
+    position: absolute;
+    inset-block: 0;
+    opacity: 0;
+    background: color-mix(in srgb, var(--fill) 45%, transparent);
+  }
+
+  .previous--gained {
+    border-left: 2px solid #fff; /* where the bar ended before */
+    background: rgb(255 255 255 / 20%);
   }
 
   .value {
@@ -460,16 +476,13 @@ ul {
 }
 
 .result--accent {
+  --fill: var(--color-accent);
+
   .name,
   .value {
     color: var(--color-accent-text);
     font-weight: 600;
-  }
-
-  .progress {
-    background: var(--color-accent);
-  }
-}
+  }}
 
 /* Keeps the rows of the three lists level when one title wraps. */
 .live .result-list {
@@ -565,8 +578,8 @@ ul {
     color: var(--color-therapist-text);
   }
 
-  .result--accent .progress {
-    background: var(--color-therapist);
+  .result--accent {
+    --fill: var(--color-therapist);
   }
 
   .description {
