@@ -11,7 +11,9 @@ const normalize = (text) => text.replaceAll('&amp;', '&').replace(/\s+/g, ' ').t
 const SAME_EVERYWHERE = /^([\d%\s]+|\((SE|TE|PP|CH)\)|HelenAI:|ENFJ-A|EN|PL|UA)$/;
 
 function pageTexts() {
-  const body = read('index.html').split('<body')[1].replace(/<script.*?<\/script>/gs, '');
+  const body = read('index.html')
+    .split('<body')[1]
+    .replace(/<script.*?<\/script>/gs, '');
   const texts = [...body.matchAll(/>([^<]+)</g), ...body.matchAll(/aria-label="([^"]+)"/g)]
     .map(([, text]) => normalize(text))
     .filter((text) => text && !SAME_EVERYWHERE.test(text) && !/^(EN|PL|UA), /.test(text));
@@ -26,7 +28,10 @@ function scriptTexts() {
   return scripts.flatMap((name) =>
     [...read(`js/${name}`).matchAll(/'([A-Z1][^'\n]*[ …][^'\n]*)'/g)]
       .map(([, text]) => text)
-      .filter((text) => !text.endsWith('failed:') && !text.endsWith('browser:') && !text.endsWith('unavailable:')),
+      .filter(
+        (text) =>
+          !text.endsWith('failed:') && !text.endsWith('browser:') && !text.endsWith('unavailable:'),
+      ),
   );
 }
 
@@ -34,11 +39,15 @@ for (const [name, dictionary] of Object.entries({ pl, uk })) {
   test(`every text of the page has a translation: ${name}`, () => {
     const sources = [...pageTexts(), ...scriptTexts(), ...LINES.map(({ words }) => words)];
     assert.ok(sources.length > 100);
-    assert.deepEqual(sources.filter((text) => !dictionary[text]), []);
+    assert.deepEqual(
+      sources.filter((text) => !dictionary[text]),
+      [],
+    );
   });
 
   test(`translations keep the {places}: ${name}`, () => {
     const places = (text) => (text.match(/\{\w+\}/g) ?? []).sort();
-    for (const [source, text] of Object.entries(dictionary)) assert.deepEqual(places(text), places(source));
+    for (const [source, text] of Object.entries(dictionary))
+      assert.deepEqual(places(text), places(source));
   });
 }

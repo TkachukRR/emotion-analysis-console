@@ -1,17 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Real Time Emotions Analysis Console</title>
-    <meta name="description" content="Front-end of a real-time emotion analysis console: live camera and microphone with facial, voice and text emotion panels.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007405'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body data-mode="demo">
+    <meta
+      name="description"
+      content="Front-end of a real-time emotion analysis console: live camera and microphone with facial, voice and text emotion panels."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007405'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="demo">
     <header class="header">
       <div class="container">
         <div class="headline">
@@ -19,20 +28,32 @@
           <div class="languages" role="group" aria-label="Language">
             <button type="button" lang="en" aria-pressed="true" aria-label="EN, English">EN</button>
             <button type="button" lang="pl" aria-pressed="false" aria-label="PL, Polski">PL</button>
-            <button type="button" lang="uk" aria-pressed="false" aria-label="UA, Українська">UA</button>
+            <button type="button" lang="uk" aria-pressed="false" aria-label="UA, Українська">
+              UA
+            </button>
           </div>
         </div>
         <div class="intro">
           <div class="mode">
             <p class="service" id="serviceStatus" role="status"></p>
-            <p class="note-demo"><strong class="badge">Sample data</strong> The scores, profiles and conversation are scripted. Only the camera and the voice waveform are live, once you turn them on.</p>
-            <p class="note-live"><strong class="badge badge--live">Live AI</strong> AI models score your face, voice and words, and HelenAI answers. Panels marked “Sample” stay scripted.</p>
+            <p class="note-demo">
+              <strong class="badge">Sample data</strong> The scores, profiles and conversation are
+              scripted. Only the camera and the voice waveform are live, once you turn them on.
+            </p>
+            <p class="note-live">
+              <strong class="badge badge--live">Live AI</strong> AI models score your face, voice
+              and words, and HelenAI answers. Panels marked “Sample” stay scripted.
+            </p>
           </div>
           <div class="session" role="group" aria-label="Session">
             <button class="button" id="sessionPlay" type="button">Run demo</button>
-            <button class="button button--plain" id="sessionRestart" type="button" hidden>Restart</button>
+            <button class="button button--plain" id="sessionRestart" type="button" hidden>
+              Restart
+            </button>
             <span id="sessionProgress" hidden></span>
-            <button class="button button--plain" id="serviceButton" type="button" hidden>Try again</button>
+            <button class="button button--plain" id="serviceButton" type="button" hidden>
+              Try again
+            </button>
           </div>
           <ul class="legend" aria-label="Bar colours">
             <li class="legend-patient">two highest scores, patient</li>
@@ -46,50 +67,115 @@
         <div class="live">
           <section class="section video">
             <h2 class="title">Facial Expressions</h2>
-              <div class="stream">
-              <video id="videoElement" autoplay playsinline muted aria-label="Live camera preview" hidden></video>
+            <div class="stream">
+              <video
+                id="videoElement"
+                autoplay
+                playsinline
+                muted
+                aria-label="Live camera preview"
+                hidden
+              ></video>
               <div class="media-start" id="mediaStart">
-                <button class="button" id="mediaOn" type="button"><span class="note-live">Start live session</span><span class="note-demo">Turn on camera and microphone</span></button>
+                <button class="button" id="mediaOn" type="button">
+                  <span class="note-live">Start live session</span
+                  ><span class="note-demo">Turn on camera and microphone</span>
+                </button>
                 <p class="note-demo">The picture and sound stay in your browser.</p>
-                <p class="note-live">Live session: up to 10 minutes. Each phrase goes to the AI after you pause; your face is scored in the browser.</p>
+                <p class="note-live">
+                  Live session: up to 10 minutes. Each phrase goes to the AI after you pause; your
+                  face is scored in the browser.
+                </p>
               </div>
               <p class="media-status" id="videoStatus" role="status"></p>
-              <button class="button button--small" id="mediaOff" type="button" hidden>Turn off</button>
+              <button class="button button--small" id="mediaOff" type="button" hidden>
+                Turn off
+              </button>
             </div>
           </section>
 
           <section class="section audio">
             <h2 class="title">Voice Expressions</h2>
-              <div class="stream">
-              <canvas id="visualizer" role="img" aria-label="Live microphone waveform" hidden></canvas>
-              <p class="media-hint" id="audioHint">Your voice waveform appears here when the microphone is on.</p>
+            <div class="stream">
+              <canvas
+                id="visualizer"
+                role="img"
+                aria-label="Live microphone waveform"
+                hidden
+              ></canvas>
+              <p class="media-hint" id="audioHint">
+                Your voice waveform appears here when the microphone is on.
+              </p>
               <p class="media-status" id="audioStatus" role="status"></p>
             </div>
           </section>
 
           <section class="section text">
             <h2 class="title">Text Expressions</h2>
-              <ul class="chat" tabindex="0" aria-label="Conversation transcript">
-                <li class="phrase"><strong class="speaker">Malcolm:</strong> Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.</li>
-                <li class="phrase"><strong class="speaker">HelenAI:</strong> I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?</li>
-                <li class="phrase"><strong class="speaker">Malcolm:</strong> It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.</li>
-                <li class="phrase"><strong class="speaker">HelenAI:</strong> That sounds incredibly stressful. When you feel behind like that, what goes through your mind?</li>
-                <li class="phrase"><strong class="speaker">Malcolm:</strong> That I’ll let everyone down. I lie awake at night going through the list again and again.</li>
-                <li class="phrase"><strong class="speaker">HelenAI:</strong> That is a heavy thing to carry at night. Is there one task on the list that would bring some relief if it were done or moved?</li>
-                <li class="phrase"><strong class="speaker">Malcolm:</strong> Probably the quarterly report. I could ask to move it by a week. I hadn’t really thought of asking.</li>
-                <li class="phrase"><strong class="speaker">HelenAI:</strong> Asking is a good first step. How does it feel to imagine that conversation with your manager?</li>
-                <li class="phrase"><strong class="speaker">Malcolm:</strong> A little scary, but lighter. I think I can do it tomorrow morning.</li>
-              </ul>
-              <form class="answer" id="answerForm" hidden>
-                <p class="live-time" id="liveTime" hidden><span id="liveTimeLeft"></span> <strong id="liveTimeWarning" role="status"></strong></p>
-                <label for="answerText">Your answer</label>
-                <div class="answer-row">
-                  <input id="answerText" type="text" maxlength="500" autocomplete="off" aria-describedby="answerNotice">
-                  <button class="button" id="answerSend" type="submit">Send</button>
-                </div>
-                <p class="answer-status" id="answerStatus" role="status"></p>
-                <p class="answer-notice" id="answerNotice">This analyses your emotions. During a live session every phrase you say goes to Cloudflare Workers AI; silence does not. “Send” passes your written words. Your face is scored in the browser; only if that fails does a picture go with each answer. This site stores none of it. The scores are guesses, and this is a demo, not therapy: leave out anything private.</p>
-              </form>
+            <ul class="chat" tabindex="0" aria-label="Conversation transcript">
+              <li class="phrase">
+                <strong class="speaker">Malcolm:</strong> Hi, Helen. I’ve been feeling a bit
+                overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t
+                keep up with everything.
+              </li>
+              <li class="phrase">
+                <strong class="speaker">HelenAI:</strong> I’m sorry to hear that you’re feeling this
+                way. Can you tell me more about what’s been particularly overwhelming at work?
+              </li>
+              <li class="phrase">
+                <strong class="speaker">Malcolm:</strong> It’s just the sheer volume of tasks. I
+                have deadlines piling up, and my manager keeps adding more projects. I feel like I’m
+                constantly behind and can’t catch up.
+              </li>
+              <li class="phrase">
+                <strong class="speaker">HelenAI:</strong> That sounds incredibly stressful. When you
+                feel behind like that, what goes through your mind?
+              </li>
+              <li class="phrase">
+                <strong class="speaker">Malcolm:</strong> That I’ll let everyone down. I lie awake
+                at night going through the list again and again.
+              </li>
+              <li class="phrase">
+                <strong class="speaker">HelenAI:</strong> That is a heavy thing to carry at night.
+                Is there one task on the list that would bring some relief if it were done or moved?
+              </li>
+              <li class="phrase">
+                <strong class="speaker">Malcolm:</strong> Probably the quarterly report. I could ask
+                to move it by a week. I hadn’t really thought of asking.
+              </li>
+              <li class="phrase">
+                <strong class="speaker">HelenAI:</strong> Asking is a good first step. How does it
+                feel to imagine that conversation with your manager?
+              </li>
+              <li class="phrase">
+                <strong class="speaker">Malcolm:</strong> A little scary, but lighter. I think I can
+                do it tomorrow morning.
+              </li>
+            </ul>
+            <form class="answer" id="answerForm" hidden>
+              <p class="live-time" id="liveTime" hidden>
+                <span id="liveTimeLeft"></span> <strong id="liveTimeWarning" role="status"></strong>
+              </p>
+              <label for="answerText">Your answer</label>
+              <div class="answer-row">
+                <input
+                  id="answerText"
+                  type="text"
+                  maxlength="500"
+                  autocomplete="off"
+                  aria-describedby="answerNotice"
+                />
+                <button class="button" id="answerSend" type="submit">Send</button>
+              </div>
+              <p class="answer-status" id="answerStatus" role="status"></p>
+              <p class="answer-notice" id="answerNotice">
+                This analyses your emotions. During a live session every phrase you say goes to
+                Cloudflare Workers AI; silence does not. “Send” passes your written words. Your face
+                is scored in the browser; only if that fails does a picture go with each answer.
+                This site stores none of it. The scores are guesses, and this is a demo, not
+                therapy: leave out anything private.
+              </p>
+            </form>
           </section>
 
           <section class="section indicators facial">
@@ -97,42 +183,42 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 56%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 56%"></div></div>
                 <span class="value">56%</span>
               </li>
               <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 20%"></div></div>
                 <span class="value">20%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 14%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 14%"></div></div>
                 <span class="value">14%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 5%"></div></div>
                 <span class="value">5%</span>
               </li>
               <li class="result">
                 <span class="name">Disgusted</span>
-                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 2%"></div></div>
                 <span class="value">2%</span>
               </li>
               <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 22%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 22%"></div></div>
                 <span class="value">22%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 48%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 48%"></div></div>
                 <span class="value">48%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 27%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 27%"></div></div>
                 <span class="value">27%</span>
               </li>
             </ul>
@@ -143,42 +229,42 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 50%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 50%"></div></div>
                 <span class="value">50%</span>
               </li>
               <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 24%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 24%"></div></div>
                 <span class="value">24%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 12%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 12%"></div></div>
                 <span class="value">12%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 6%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 6%"></div></div>
                 <span class="value">6%</span>
               </li>
               <li class="result">
                 <span class="name">Disgusted</span>
-                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 2%"></div></div>
                 <span class="value">2%</span>
               </li>
               <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 28%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 28%"></div></div>
                 <span class="value">28%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 52%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 52%"></div></div>
                 <span class="value">52%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 26%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 26%"></div></div>
                 <span class="value">26%</span>
               </li>
             </ul>
@@ -189,42 +275,42 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 58%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 58%"></div></div>
                 <span class="value">58%</span>
               </li>
               <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 18%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 18%"></div></div>
                 <span class="value">18%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 10%"></div></div>
                 <span class="value">10%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 4%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 4%"></div></div>
                 <span class="value">4%</span>
               </li>
               <li class="result">
                 <span class="name">Disgusted</span>
-                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 2%"></div></div>
                 <span class="value">2%</span>
               </li>
               <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 32%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 32%"></div></div>
                 <span class="value">32%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 40%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 40%"></div></div>
                 <span class="value">40%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 29%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 29%"></div></div>
                 <span class="value">29%</span>
               </li>
             </ul>
@@ -237,42 +323,42 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 56%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 56%"></div></div>
                 <span class="value">56%</span>
               </li>
               <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 20%"></div></div>
                 <span class="value">20%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 12%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 12%"></div></div>
                 <span class="value">12%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 5%"></div></div>
                 <span class="value">5%</span>
               </li>
               <li class="result">
                 <span class="name">Disgusted</span>
-                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 2%"></div></div>
                 <span class="value">2%</span>
               </li>
               <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 28%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 28%"></div></div>
                 <span class="value">28%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 48%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 48%"></div></div>
                 <span class="value">48%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 27%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 27%"></div></div>
                 <span class="value">27%</span>
               </li>
             </ul>
@@ -284,37 +370,37 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Neuroticism</span>
-                <div class="scale"><div class="progress" style="width: 85%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 85%"></div></div>
                 <span class="value">85%</span>
               </li>
               <li class="result">
                 <span class="name">Extraversion</span>
-                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 20%"></div></div>
                 <span class="value">20%</span>
               </li>
               <li class="result">
                 <span class="name">Openness to Experience</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 15%"></div></div>
                 <span class="value">15%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Agreeableness</span>
-                <div class="scale"><div class="progress" style="width: 60%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 60%"></div></div>
                 <span class="value">60%</span>
               </li>
               <li class="result">
                 <span class="name">Conscientiousness</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 5%"></div></div>
                 <span class="value">5%</span>
               </li>
               <li class="result">
                 <span class="name">Emotional Stability</span>
-                <div class="scale"><div class="progress" style="width: 11%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 11%"></div></div>
                 <span class="value">11%</span>
               </li>
               <li class="result">
                 <span class="name">Self-Control</span>
-                <div class="scale"><div class="progress" style="width: 32%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 32%"></div></div>
                 <span class="value">32%</span>
               </li>
             </ul>
@@ -327,27 +413,27 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Openness</span>
-                <div class="scale"><div class="progress" style="width: 85%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 85%"></div></div>
                 <span class="value">85%</span>
               </li>
               <li class="result">
                 <span class="name">Conscientiousness</span>
-                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 20%"></div></div>
                 <span class="value">20%</span>
               </li>
               <li class="result">
                 <span class="name">Extraversion</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 15%"></div></div>
                 <span class="value">15%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Agreeableness</span>
-                <div class="scale"><div class="progress" style="width: 60%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 60%"></div></div>
                 <span class="value">60%</span>
               </li>
               <li class="result">
                 <span class="name">Neuroticism</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 5%"></div></div>
                 <span class="value">5%</span>
               </li>
             </ul>
@@ -358,21 +444,11 @@
             <p class="sample-tag">Sample</p>
             <h3 class="sub">Melancholic</h3>
             <ul class="result-list">
-              <li class="result">
-                honest
-              </li>
-              <li class="result">
-                introverted
-              </li>
-              <li class="result">
-                idealist
-              </li>
-              <li class="result">
-                  analytical
-              </li>
-              <li class="result">
-                pessimist
-              </li>
+              <li class="result">honest</li>
+              <li class="result">introverted</li>
+              <li class="result">idealist</li>
+              <li class="result">analytical</li>
+              <li class="result">pessimist</li>
             </ul>
           </section>
         </div>
@@ -396,7 +472,13 @@
                   </div>
                 </div>
                 <div class="wrapper">
-                  <canvas id="canvasQuadrilateral" width="122" height="122" role="img" aria-label="Correlation of state emotions, personality profile, character and trait emotions"></canvas>
+                  <canvas
+                    id="canvasQuadrilateral"
+                    width="122"
+                    height="122"
+                    role="img"
+                    aria-label="Correlation of state emotions, personality profile, character and trait emotions"
+                  ></canvas>
                 </div>
                 <div class="right">
                   <div class="corner">
@@ -429,33 +511,42 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Openness</span>
-                <div class="scale"><div class="progress" style="width: 74%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 74%"></div></div>
                 <span class="value">74%</span>
               </li>
               <li class="result">
                 <span class="name">Conscientiousness</span>
-                <div class="scale"><div class="progress" style="width: 52%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 52%"></div></div>
                 <span class="value">52%</span>
               </li>
               <li class="result">
                 <span class="name">Extraversion</span>
-                <div class="scale"><div class="progress" style="width: 60%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 60%"></div></div>
                 <span class="value">60%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Agreeableness</span>
-                <div class="scale"><div class="progress" style="width: 68%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 68%"></div></div>
                 <span class="value">68%</span>
               </li>
               <li class="result">
                 <span class="name">Neuroticism</span>
-                <div class="scale"><div class="progress" style="width: 6%;"></div></div>
+                <div class="scale"><div class="progress" style="width: 6%"></div></div>
                 <span class="value">6%</span>
               </li>
             </ul>
             <article class="description">
-              <p class="part">The Core Therapist AI Model (CTM) reflects the patient's permanent personality and character traits. Based on detailed information about the patient, such as their personality profile, character traits and emotional traits, we select one of the main communication profiles.</p>
-              <p class="part">State Therapist AI Models (STM) adapt to the patient's current emotional state (state emotions). These profiles are activated depending on the patient's current responses and may change during the session.</p>
+              <p class="part">
+                The Core Therapist AI Model (CTM) reflects the patient's permanent personality and
+                character traits. Based on detailed information about the patient, such as their
+                personality profile, character traits and emotional traits, we select one of the
+                main communication profiles.
+              </p>
+              <p class="part">
+                State Therapist AI Models (STM) adapt to the patient's current emotional state
+                (state emotions). These profiles are activated depending on the patient's current
+                responses and may change during the session.
+              </p>
             </article>
           </section>
         </div>
@@ -464,5 +555,5 @@
 
     <script type="module" src="js/media.js"></script>
     <script type="module" src="js/main.js"></script>
-</body>
+  </body>
 </html>

@@ -32,10 +32,7 @@ module.exports = {
     },
     {
       url: `${base}/?state=playing`,
-      actions: [
-        'click element #sessionPlay',
-        'wait for element .phrase to be visible',
-      ],
+      actions: ['click element #sessionPlay', 'wait for element .phrase to be visible'],
     },
   ],
 };

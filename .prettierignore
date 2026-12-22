@@ -1,0 +1,8 @@
+# Copied from the package, not edited here
+vendor/
+# Text is wrapped by hand
+*.md
+.local/
+.lighthouseci/
+# Written by the gitleaks step in CI
+results.sarif

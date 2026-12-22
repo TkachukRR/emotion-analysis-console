@@ -80,7 +80,8 @@ export function drawCorrelation(stateScores) {
     start = strongest;
   } else {
     start = shown;
-    if (!previous && Math.abs(strongest - target) >= VISIBLE_CHANGE) previous = { score: target, since: now };
+    if (!previous && Math.abs(strongest - target) >= VISIBLE_CHANGE)
+      previous = { score: target, since: now };
   }
   target = strongest;
   startedAt = now;

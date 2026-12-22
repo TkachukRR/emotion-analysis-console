@@ -17,7 +17,8 @@ async function resample(samples, sampleRate) {
 
 function encode(samples) {
   const view = new DataView(new ArrayBuffer(HEADER + samples.length * 2));
-  const text = (offset, value) => [...value].forEach((c, i) => view.setUint8(offset + i, c.charCodeAt(0)));
+  const text = (offset, value) =>
+    [...value].forEach((c, i) => view.setUint8(offset + i, c.charCodeAt(0)));
   text(0, 'RIFF');
   view.setUint32(4, HEADER - 8 + samples.length * 2, true);
   text(8, 'WAVEfmt ');

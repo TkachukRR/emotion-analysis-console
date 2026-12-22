@@ -22,7 +22,10 @@ const names = (events) => events.map(([event]) => event);
 
 /** Speech: short syllables with quieter gaps. */
 const speech = (level, seconds, gap = level - 25) =>
-  Array.from({ length: Math.round(seconds / 0.3) }, () => [[level, 0.22], [gap, 0.08]]).flat();
+  Array.from({ length: Math.round(seconds / 0.3) }, () => [
+    [level, 0.22],
+    [gap, 0.08],
+  ]).flat();
 
 test('silence and weak noise are never a phrase', () => {
   assert.deepEqual(play([-100, 20]), []);
@@ -38,7 +41,10 @@ test('a phrase ends one second after the last word', () => {
 });
 
 test('a short pause between words does not split the phrase', () => {
-  assert.deepEqual(names(play([-60, 1], ...speech(-25, 1), [-60, 0.6], ...speech(-25, 1), [-60, 2])), ['start', 'end']);
+  assert.deepEqual(
+    names(play([-60, 1], ...speech(-25, 1), [-60, 0.6], ...speech(-25, 1), [-60, 2])),
+    ['start', 'end'],
+  );
 });
 
 test('steady loud noise, like a fan, becomes part of the room', () => {

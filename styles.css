@@ -1,14 +1,14 @@
 :root {
-  --color-page: #E4E5EC;
-  --color-panel: #FFF;
+  --color-page: #e4e5ec;
+  --color-panel: #fff;
   --color-ink: #000;
-  --color-text: #3C3E4C;
-  --color-track: #D9DAE1;
-  --color-bar: #3C3E4B;
-  --color-accent: #00C108;
+  --color-text: #3c3e4c;
+  --color-track: #d9dae1;
+  --color-bar: #3c3e4b;
+  --color-accent: #00c108;
   --color-accent-text: #007405;
-  --color-therapist: #C44C2D;
-  --color-therapist-text: #AD4328;
+  --color-therapist: #c44c2d;
+  --color-therapist-text: #ad4328;
 
   --radius: 10px;
   --gap: 16px;
@@ -25,7 +25,7 @@
 body {
   background: var(--color-page);
   color: var(--color-text);
-  font-family: "Rubik", sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0.2px;
@@ -141,10 +141,10 @@ ul {
     cursor: pointer;
 
     &:hover {
-      background: #F0F1F5;
+      background: #f0f1f5;
     }
 
-    &[aria-pressed="true"] {
+    &[aria-pressed='true'] {
       background: var(--color-text);
       color: #fff;
     }
@@ -190,9 +190,9 @@ ul {
   font-weight: 500;
 }
 
-[data-mode="live"] .service,
-[data-mode="demo"] :is(.note-live, .sample-tag),
-[data-mode="live"] .note-demo {
+[data-mode='live'] .service,
+[data-mode='demo'] :is(.note-live, .sample-tag),
+[data-mode='live'] .note-demo {
   display: none;
 }
 
@@ -233,7 +233,7 @@ ul {
   cursor: pointer;
 
   &:hover {
-    background: #005A04;
+    background: #005a04;
   }
 
   &:focus-visible {
@@ -242,7 +242,7 @@ ul {
   }
 
   &:disabled {
-    background: #5F6170;
+    background: #5f6170;
     cursor: progress;
   }
 }
@@ -252,7 +252,7 @@ ul {
   color: var(--color-text);
 
   &:hover {
-    background: #F0F1F5;
+    background: #f0f1f5;
   }
 }
 
@@ -318,7 +318,7 @@ ul {
   flex: 1;
   overflow: hidden;
   border-radius: 6px;
-  background: #F0F1F5;
+  background: #f0f1f5;
 }
 
 .video .stream {
@@ -453,7 +453,9 @@ ul {
   .progress {
     height: 100%;
     background: var(--fill);
-    transition: width 0.8s ease-out, background-color 0.4s;
+    transition:
+      width 0.8s ease-out,
+      background-color 0.4s;
   }
 
   /* Visible only while js/panels.js fades it. The colours have the opacity. */
@@ -482,7 +484,8 @@ ul {
   .value {
     color: var(--color-accent-text);
     font-weight: 600;
-  }}
+  }
+}
 
 /* Keeps the rows of the three lists level when one title wraps. */
 .live .result-list {
@@ -518,7 +521,7 @@ ul {
   gap: 6px;
   padding: 10px;
   border-radius: 6px;
-  background: #F0F1F5;
+  background: #f0f1f5;
   color: var(--color-ink);
   font-size: 12px;
 

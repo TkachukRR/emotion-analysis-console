@@ -7,7 +7,15 @@ const SCORE_MODEL = '@cf/cloudflare/clef-omni';
 const REPLY_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 
 // The order is the order of the bars on the page.
-const EMOTIONS = ['happy', 'sad', 'surprised', 'angry', 'disgusted', 'fearful', 'emotionally neutral'];
+const EMOTIONS = [
+  'happy',
+  'sad',
+  'surprised',
+  'angry',
+  'disgusted',
+  'fearful',
+  'emotionally neutral',
+];
 
 // Each source is scored in a request of its own. In one shared request the
 // model let them leak: an angry face made a plain "Hello" score as angry text.
@@ -100,10 +108,16 @@ async function scoreFace(ai, image) {
 }
 
 const scoreVoice = (ai, audio) =>
-  ask(ai, { state: 'A recording of a person speaking.', audio: [audio] }, emotionQuestions(SOURCES.voice));
+  ask(
+    ai,
+    { state: 'A recording of a person speaking.', audio: [audio] },
+    emotionQuestions(SOURCES.voice),
+  );
 
 async function scoreConversation(ai, history, words) {
-  const lines = history.map((line) => `${line.role === 'user' ? 'Patient' : 'Therapist'}: ${line.words}`);
+  const lines = history.map(
+    (line) => `${line.role === 'user' ? 'Patient' : 'Therapist'}: ${line.words}`,
+  );
   const state = [...lines, `Patient: ${words}`].join('\n');
   const emotions = emotionQuestions(SOURCES.text);
   const scores = await ask(ai, { state }, [...emotions, ...therapistQuestions]);

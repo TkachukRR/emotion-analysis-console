@@ -75,6 +75,8 @@ npx serve .      # or: python3 -m http.server
 
 Open the printed URL; camera and microphone are optional. On `localhost` the page expects the proxy at `http://localhost:8787` (`npm run dev` in `api/`, page on port 8080); without it you see the "Service unavailable" state.
 
+`npm ci` installs the development tools, ESLint and Prettier: `npm run lint`, `npm run format`. `npm test` runs the unit tests of the page and the proxy with Node's own test runner.
+
 ## Code map
 
 - `index.html`: the page, holding the last step of the sample session, so it is complete without JavaScript
@@ -94,7 +96,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 
 ## Quality checks
 
-`.github/workflows/quality.yml` runs on every pull request and push to `main`: the unit tests of the proxy and the page, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
+`.github/workflows/quality.yml` runs on every pull request and push to `main`: ESLint, Prettier, the unit tests of the proxy and the page, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
 
 ## Architecture decisions
 
