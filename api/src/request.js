@@ -1,13 +1,12 @@
 // Checks what the browser sent. Nothing here calls a model.
 
+import { LANGUAGES } from './language.js';
+
 export const MAX_BODY = 900_000; // characters: 10 s of 16 kHz WAV and one small JPEG, in base64
 const MAX_AUDIO = 480_000;
 const MAX_IMAGE = 400_000;
 const MAX_WORDS = 500;
 const MAX_HISTORY = 8;
-
-/** The languages of the page, by the code the speech model takes. */
-export const LANGUAGES = { en: 'English', pl: 'Polish', uk: 'Ukrainian' };
 
 export class BadRequest extends Error {}
 

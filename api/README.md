@@ -11,7 +11,7 @@ A small Cloudflare Worker between the page and the models on [Workers AI](https:
 ## Routes
 
 - `GET /status`: 200 while today's allowance lasts, otherwise 503.
-- `POST /analyse`: `{ image?, audio?, text?, language?, history? }` with a JPEG and a WAV as data URLs; a recording or a text is required. `language` is `en`, `pl` or `uk`: speech is recognised as that language and the reply is written in it; without it the models guess. Answers `{ words, reply, facial, voice, text, therapist }`. The scores are whole percents, and `facial` or `voice` is `null` when there was nothing to judge.
+- `POST /analyse`: `{ image?, audio?, text?, language?, history? }` with a JPEG and a WAV as data URLs; a recording or a text is required. `language` (`en`, `pl` or `uk`) is the language spoken so far. The speech model recognises the language itself; a doubtful switch, or a guess outside the three, is heard again in the likely language. Answers `{ words, language, reply, facial, voice, text, therapist }`. The scores are whole percents, and `facial` or `voice` is `null` when there was nothing to judge.
 
 Errors are `{ error }`: 400 `bad-request`, 403 `forbidden-origin`, 413 `too-large`, 422 `no-speech`, 429 `too-many-requests`, 503 `daily-limit` or `model-unavailable`.
 
