@@ -1,405 +1,180 @@
-/* styles.css */
-:root{
-  --color-bg-main: #E4E5EC;
-  --color-bg-secondary: #FFF;
+:root {
+  --color-page: #E4E5EC;
+  --color-panel: #FFF;
+  --color-ink: #000;
+  --color-text: #3C3E4C;
+  --color-track: #D9DAE1;
+  --color-bar: #3C3E4B;
+  --color-accent: #00C108;
+  --color-accent-text: #007405;
+  --color-therapist: #C44C2D;
+  --color-therapist-text: #AD4328;
 
-  display-p3: #000;
-
-  --font-family: "Rubik", sans-serif;
-  --font-size-m: 12px;
-  --font-style: normal;
-  --font-weight-m: 400;
+  --radius: 10px;
+  --gap: 16px;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  font-family: var(--font-family);
-  font-size: var(--font-size-m);
-  padding: 0;
   margin: 0;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
   padding: 0;
-  margin: 0;
 }
 
-a {
-  display: inline-block;
-  text-decoration: none;
-  color: currentColor;
-  cursor: pointer;
-}
-
-button {
-  border: none;
-  outline: none;
-  background-color: inherit;
-  color: currentColor;
-  cursor: pointer;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
+body {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: "Rubik", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
 }
 
 ul {
   list-style: none;
 }
 
-svg {
-  fill: currentColor;
-}
+/* ---------- Layout ----------
+   Phone: one column. From 600px the live block has two columns, from 700px
+   the profile and therapist columns stand side by side under it, and from
+   1200px all three stand in one row. */
 
-.container{
-  max-width: 1440px;
+.container {
   width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 30px;
+  padding: 0 16px;
 }
 
-
-body {
-  background: #E4E5EC;
-  font-family: var(--font-family);
+.layout,
+.live,
+.column {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
 }
 
-.header{
-  .title{
-    color: #000;
-    font-size: 28px;
+.layout {
+  padding-bottom: 32px;
+}
+
+@media (min-width: 600px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .live {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    .section {
+      grid-column: span 3;
+    }
+
+    .video {
+      grid-row: span 2;
+    }
+
+    .indicators {
+      grid-column: span 2;
+    }
+  }
+}
+
+@media (min-width: 700px) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .layout {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .live {
+    grid-column: auto;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.header .title {
+  padding: 20px 0 14px;
+  color: var(--color-ink);
+  font-size: clamp(22px, 1.2rem + 1vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* ---------- Panels ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 14px;
+  border-radius: var(--radius);
+  background: var(--color-panel);
+
+  .title {
+    margin-bottom: 8px;
+    color: var(--color-ink);
+    font-size: 15px;
     font-weight: 500;
-    line-height: normal;
-    letter-spacing: 0.2px;
-    padding: 26px 0 15px;
+    line-height: 1.3;
   }
-}
 
-.main{
-  .flex-row{
+  .sub {
     display: flex;
-    gap: 30px;
-  }
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    color: var(--color-accent-text);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
 
-  .flex-col{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .section{
-    .title{
-      color: #000;
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 500;
-      line-height: normal;
-      letter-spacing: 0.2px;
-      padding-bottom: 4px;
-    }
-
-
-    .sub{
-      display: flex;
-      justify-content: space-between;
-      color: #007600;
-      font-size: 22px;
-      font-style: normal;
+    strong {
+      color: var(--color-ink);
+      font-size: 18px;
       font-weight: 700;
-      line-height: 19px;
-      letter-spacing: 0.2px;
-      margin-bottom: 10px;
-
-      strong{
-        color: #000;
-        font-family: Rubik;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 700;
-        line-height: 19px;
-        letter-spacing: 0.2px;
-      }
-    }
-  }
-
-  .video{
-    .stream{
-      width: 323px;
-      height: 514px;
-      background: #00C108;
-    }
-  }
-
-  .audio{
-    .stream{
-      width: 323px;
-      height: 235px;
-      background: #00C108;
-    }
-  }
-
-  .text{
-    .chat{
-      width: 322px;
-      height: 235px;
-      background-color: var(--color-bg-secondary);
-      padding: 4px 10px;
-      overflow-y: auto;
-
-      .phrase{
-        font-size: 14px;
-        margin-bottom: 6px;
-      }
-    }
-  }
-
-  .indicators{
-    .result-list{
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-
-      .result{
-        display: flex;
-        justify-content: space-between;
-
-        color: #3C3E4C;
-        font-family: Rubik;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 19px;
-        letter-spacing: 0.2px;
-
-        .name{
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          width: 140px;
-        }
-
-        .scale{
-          width: 168px;
-          height: 17px;
-          background: #CECFD6;
-
-          .progress {
-            height: 100%;
-            background: #3C3E4B;
-          }
-        }
-      }
-
-      .result--accent{
-        color: #007405;
-        font-weight: 600;
-      
-        .scale{
-          .progress {
-            background: #00C108;
-          }
-        }
-      }
-    }
-  }
-
-  .trait{
-    .title{
-      margin-bottom: 6px;
-    }
-  }
-
-  .character{
-
-    .result-list{
-      flex-direction: row;
-
-      .result:not(:last-of-type)::after {
-        content: ',';
-    }
-    }
-  }
-
-  .facial, .voice, .text{
-    .title{
-      color: #000;
-      font-family: Rubik;
-      font-size: 12px;
-      font-style: normal;
-      font-weight: 500;
-      line-height: normal;
-      letter-spacing: 0.2px;
-      margin-bottom: 8px;
-    }
-
-    .result-list{
-      .result{
-        .name{
-          color: #3C3E4C;
-          width: 70px;
-        }
-      
-        .scale{
-          width: 132px;
-          .progress {
-            background: #3C3E4B;
-          }
-        }
-      }
-  
-      .result--accent{
-        .name{
-          font-weight: 600;
-        }
-      }
-    }
-  }
-
-  .correlation{
-    .visualization{
-      background-color: #F0F1F5;
-      width: 322px;
-      height: 330px;
-      position: relative;
-      padding: 10px;
-
-      .wrapper{
-        width: calc(122px * 1.414);
-        height: calc(122px * 1.414);
-        display: inline-block;
-        transform: translate(-50%, -50%);
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        background-size: cover;
-        background-position: center; 
-        background-image: url(images/bg.svg);
-
-        #canvasQuadrilateral{
-          transform: translate(-50%, -50%) rotate(45deg);
-          top: 50%;
-          left: 50%;
-          position: absolute;
-        }
-      }
-
-      .top{
-        margin-top: 32px;
-        display: flex;
-        justify-content: center;
-      }
-
-      .midle{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        height: calc(122px * 1.414 + 20px);
-      }
-
-      .bottom{
-        display: flex;
-        justify-content: center;
-      }
-
-      .corner{
-        text-align: center;
-      }
-
-      .left, .right{
-        max-width: 70px;
-      }
-
-      .footer{
-        position: absolute;
-        bottom: 10px;
-        left: 10px;
-        .text{
-          color: #3C3E4C;
-          font-size: 12px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 14px;
-          letter-spacing: 0.2px;
-        }
-      }
-    }
-  }
-
-  .therapist-core{
-    .sub{
-      color: #AD4328;
-    }
-  }
-
-  .therapist-state{
-    .description{
-      padding-top: 16px;
-      .part{
-        color: #3C3E4C;
-        font-size: 12px;
-        line-height: 14px;
-        letter-spacing: 0.2px;
-      }
-
-      .part:not(:last-of-type) {
-        margin-bottom: 1rem;
-    }
-    }
-
-    .result-list{
-      .result--accent{
-        .name{
-          color: #AD4328;
-        }
-
-        .scale{
-          .progress{
-            background-color: #C44C2D;
-          }
-        }
-      }
     }
   }
 }
 
-#canvas {
-  border: 1px solid #ddd;
-  background-color: #fff;
+/* ---------- Camera, microphone, transcript ---------- */
+
+.stream {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #F0F1F5;
+}
+
+.video .stream {
+  min-height: 300px;
+}
+
+.audio .stream {
+  min-height: 160px;
+}
+
+#videoElement,
+#visualizer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 #videoElement {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-}
-
-/* The media and chat blocks used to sit inside their h2 and inherited its
-   text style; they keep it now that the heading holds only its title. */
-.section.video,
-.section.audio,
-.section.text:not(.indicators) {
-  color: #000;
-  font-weight: 500;
-  letter-spacing: 0.2px;
-}
-
-/* Shown over the camera or waveform box when the device is not available. */
-.stream {
-  position: relative;
 }
 
 .media-status:not(:empty) {
@@ -408,7 +183,159 @@ body {
   padding: 8px 12px;
   border-radius: 8px;
   background: #fff;
-  color: #3C3E4C;
   font-size: 14px;
-  font-weight: 400;
+}
+
+.chat {
+  height: 240px;
+  overflow-y: auto;
+
+  .phrase {
+    margin-bottom: 8px;
+    color: var(--color-ink);
+    font-size: 14px;
+  }
+}
+
+/* ---------- Scores ---------- */
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 10.5em) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+
+  .name {
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .scale {
+    height: 14px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-track);
+  }
+
+  .progress {
+    height: 100%;
+    background: var(--color-bar);
+  }
+}
+
+.result--accent {
+  .name {
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+
+  .progress {
+    background: var(--color-accent);
+  }
+}
+
+.live .result {
+  grid-template-columns: 5.6em minmax(0, 1fr);
+}
+
+.character .result-list {
+  flex-flow: row wrap;
+  gap: 0 4px;
+
+  .result {
+    display: inline-flex;
+    gap: 0;
+  }
+
+  .result:not(:last-of-type)::after {
+    content: ',';
+  }
+}
+
+/* ---------- Correlation ---------- */
+
+.visualization {
+  --side: 122px;
+  --diagonal: calc(var(--side) * 1.414);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #F0F1F5;
+  color: var(--color-ink);
+  font-size: 12px;
+
+  .corner {
+    text-align: center;
+  }
+
+  .midle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--diagonal) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  /* The side labels sit just below their corners, where the diamond narrows,
+     so long words fit in a narrow column. */
+  .left,
+  .right {
+    align-self: end;
+    width: max-content;
+    max-width: 6em;
+    margin-bottom: 16px;
+  }
+
+  .right {
+    justify-self: end;
+  }
+
+  .wrapper {
+    display: grid;
+    place-items: center;
+    width: var(--diagonal);
+    height: var(--diagonal);
+    background: url(images/bg.svg) center / cover;
+  }
+
+  #canvasQuadrilateral {
+    width: var(--side);
+    height: var(--side);
+    transform: rotate(45deg);
+  }
+
+  .footer {
+    color: var(--color-text);
+  }
+}
+
+/* ---------- Therapist ---------- */
+
+.therapist-core .sub {
+  margin-bottom: 0;
+  color: var(--color-therapist-text);
+}
+
+.therapist-state {
+  .result--accent .name {
+    color: var(--color-therapist-text);
+  }
+
+  .result--accent .progress {
+    background: var(--color-therapist);
+  }
+
+  .description {
+    display: grid;
+    gap: 10px;
+    padding-top: 14px;
+    font-size: 12px;
+  }
 }
