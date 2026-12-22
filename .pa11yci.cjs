@@ -13,7 +13,9 @@ module.exports = {
     levelCapWhenNeedsReview: 'warning',
     chromeLaunchConfig: {
       ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-      args: ['--no-sandbox'],
+      // Reduced motion keeps the sample session still, so every run audits the
+      // same page; it is also the version those visitors get.
+      args: ['--no-sandbox', '--force-prefers-reduced-motion'],
     },
   },
   // Headless Chrome has no camera or microphone, so after the click the page
@@ -26,6 +28,13 @@ module.exports = {
         'click element #mediaOn',
         'wait for element #videoStatus:not(:empty) to be visible',
         'wait for element #audioStatus:not(:empty) to be visible',
+      ],
+    },
+    {
+      url: `${base}/?state=playing`,
+      actions: [
+        'click element #sessionPlay',
+        'wait for element .phrase to be visible',
       ],
     },
   ],

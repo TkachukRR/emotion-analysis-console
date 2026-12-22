@@ -13,8 +13,20 @@ const ratio = window.devicePixelRatio || 1;
 canvas.width = canvas.height = SIDE * ratio;
 ctx.scale(ratio, ratio);
 
-/** Points in order: state emotions, personality, character, trait emotions. */
-function drawCorrelation(points) {
+const CENTER = SIDE / 2;
+const NEUTRAL = 6;
+
+// Profile corners do not change during a session.
+const PERSONALITY = [100, 50];
+const CHARACTER = [110, 100];
+const TRAITS = [40, 80];
+
+/** The state corner moves out with the strongest emotion; neutral and attention do not count. */
+export function drawCorrelation(stateScores) {
+  const strongest = Math.max(...stateScores.slice(0, NEUTRAL));
+  const state = CENTER * (1 - strongest / 100);
+  const points = [[state, state], PERSONALITY, CHARACTER, TRAITS];
+
   ctx.clearRect(0, 0, SIDE, SIDE);
   ctx.strokeStyle = COLOR;
   ctx.fillStyle = COLOR;
@@ -29,5 +41,3 @@ function drawCorrelation(points) {
     ctx.fillRect(x - VERTEX / 2, y - VERTEX / 2, VERTEX, VERTEX);
   }
 }
-
-drawCorrelation([[30, 30], [100, 50], [110, 100], [40, 80]]);
