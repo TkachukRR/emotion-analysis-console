@@ -116,6 +116,46 @@ ul {
   line-height: 1.2;
 }
 
+.headline {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 24px;
+}
+
+.languages {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 0 auto;
+
+  button {
+    min-width: 40px;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background: #F0F1F5;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-text);
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-text);
+      outline-offset: 2px;
+    }
+  }
+}
+
 .intro {
   display: flex;
   flex-wrap: wrap;

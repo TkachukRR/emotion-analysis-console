@@ -1,6 +1,7 @@
 // Plays the sample session: the conversation goes line by line and the panels
 // follow it. It starts only from the "Run demo" button.
 
+import { setText } from './i18n.js';
 import { LINES, START } from './sample-session.js';
 import { addLine, showPanels } from './panels.js';
 
@@ -14,10 +15,10 @@ let timer = 0;
 
 function showControls() {
   const finished = next === LINES.length;
-  playButton.textContent = timer ? 'Pause' : finished ? 'Run demo' : 'Continue';
+  setText(playButton, timer ? 'Pause' : finished ? 'Run demo' : 'Continue');
   restartButton.hidden = finished;
   progress.hidden = false;
-  progress.textContent = `Line ${next} of ${LINES.length}`;
+  setText(progress, 'Line {line} of {total}', { line: next, total: LINES.length });
 }
 
 /** Long lines stay longer: about reading speed, between 3 and 7 seconds. */
@@ -54,7 +55,7 @@ export function showLastStep() {
   timer = 0;
   next = LINES.length;
   chat.replaceChildren();
-  LINES.forEach(addLine);
+  LINES.forEach((line) => addLine(line));
   showPanels(LINES.at(-1));
   showControls();
 }

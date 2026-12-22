@@ -14,7 +14,14 @@
 <body data-mode="demo">
     <header class="header">
       <div class="container">
-        <h1 class="title">AI Real Time Emotions Analysis Console</h1>
+        <div class="headline">
+          <h1 class="title">AI Real Time Emotions Analysis Console</h1>
+          <div class="languages" role="group" aria-label="Language">
+            <button type="button" lang="en" aria-pressed="true" aria-label="EN, English">EN</button>
+            <button type="button" lang="pl" aria-pressed="false" aria-label="PL, Polski">PL</button>
+            <button type="button" lang="uk" aria-pressed="false" aria-label="UA, Українська">UA</button>
+          </div>
+        </div>
         <div class="intro">
           <div class="mode">
             <p class="service" id="serviceStatus" role="status"></p>
@@ -74,7 +81,7 @@
                 <li class="phrase"><strong class="speaker">Malcolm:</strong> A little scary, but lighter. I think I can do it tomorrow morning.</li>
               </ul>
               <form class="answer" id="answerForm" hidden>
-                <p class="live-time" id="liveTime" hidden>Live session: <span id="liveTimeLeft"></span> left <strong id="liveTimeWarning" role="status"></strong></p>
+                <p class="live-time" id="liveTime" hidden><span id="liveTimeLeft"></span> <strong id="liveTimeWarning" role="status"></strong></p>
                 <label for="answerText">Your answer</label>
                 <div class="answer-row">
                   <input id="answerText" type="text" maxlength="500" autocomplete="off" aria-describedby="answerNotice">

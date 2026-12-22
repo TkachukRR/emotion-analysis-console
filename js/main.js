@@ -1,6 +1,7 @@
 // Chooses what the page shows: the live AI when its service answers, otherwise
 // "Service unavailable" and a button that runs the sample session.
 
+import { setText, setUpLanguages } from './i18n.js';
 import { leaveLive, setUpLive, startLive } from './live.js';
 import { leaveDemo, setUpDemo, showLastStep, startDemo } from './playback.js';
 import { checkService } from './service.js';
@@ -18,8 +19,8 @@ function showDemo(message, buttonText) {
   attempt += 1;
   leaveLive();
   setMode('demo');
-  status.textContent = message;
-  serviceButton.textContent = buttonText;
+  setText(status, message);
+  setText(serviceButton, buttonText);
   serviceButton.hidden = false;
 }
 
@@ -50,7 +51,7 @@ async function connect() {
   attempt += 1;
   const current = attempt;
   serviceButton.disabled = true;
-  status.textContent = 'Connecting to the AI service…';
+  setText(status, 'Connecting to the AI service…');
   leaveDemo();
   try {
     await checkService();
@@ -66,6 +67,7 @@ async function connect() {
   }
 }
 
+setUpLanguages();
 setUpLive({ onFailure: handleFailure, onTimeUp: endSession });
 setUpDemo(() => showDemo('', 'Talk to the AI'));
 serviceButton.addEventListener('click', connect);

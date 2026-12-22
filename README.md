@@ -25,6 +25,7 @@ The scores are the models' guesses, not a diagnosis.
 
 - **Live AI, hands-free**: press "Start live session" once and talk. After a second of silence the phrase goes to a small proxy ([api/](api/README.md)) and on to models on Cloudflare Workers AI. Without a camera or microphone those panels stay empty instead of showing invented numbers.
 - **The face is scored in the browser**, about once a second, with [face-api](vendor/face-api/README.md); the camera's pictures stay on the device. If the library cannot run there, one picture goes to the AI with each phrase instead. "Attention" is how straight the face is turned to the camera.
+- **Three languages**: the interface and the demo in English, Polish or Ukrainian. In a live session the AI recognises which of the three you speak and HelenAI answers in it, whatever the interface language.
 - **Silence is not analysed**: the page measures the room's noise and sends only what stands out from it for long enough to be speech. It also stops listening while its tab is in the background.
 - **Limits**: a live session lasts up to 10 minutes, with a countdown; then the camera and microphone turn off and the demo starts. The proxy accepts 15 answers a minute per visitor and keeps a daily budget for the whole site, below the free plan's allowance.
 - **Fallback**: if the service is down or the daily limit is used up, the page shows "Service unavailable" and a "Run demo" button. If the limit runs out during a conversation, the demo takes over by itself.
@@ -85,6 +86,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `js/playback.js`: the demo: play, pause, restart
 - `js/panels.js`: the transcript and score panels
 - `api/`: the proxy
+- `js/i18n.js`, `js/i18n/`: the language switch and the translations; the English text is the key
 - `js/correlation.js`: the correlation chart
 - `js/media.js`: camera and microphone
 
