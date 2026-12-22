@@ -119,8 +119,9 @@ ul {
 .intro {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 10px 24px;
   padding-bottom: 14px;
 }
 
@@ -176,6 +177,27 @@ ul {
   &:disabled {
     background: #5F6170;
     cursor: progress;
+  }
+}
+
+.button--plain {
+  background: var(--color-panel);
+  color: var(--color-text);
+
+  &:hover {
+    background: #F0F1F5;
+  }
+}
+
+.session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-variant-numeric: tabular-nums;
+
+  .button {
+    padding: 8px 14px;
   }
 }
 
@@ -313,6 +335,7 @@ ul {
   .progress {
     height: 100%;
     background: var(--color-bar);
+    transition: width 0.8s ease-out, background-color 0.4s;
   }
 
   .value {
@@ -331,6 +354,11 @@ ul {
   .progress {
     background: var(--color-accent);
   }
+}
+
+/* Keeps the rows of the three lists level when one title wraps. */
+.live .result-list {
+  margin-top: auto;
 }
 
 .live .result {
@@ -431,5 +459,27 @@ ul {
     gap: 10px;
     padding-top: 14px;
     font-size: 12px;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+.phrase {
+  animation: phrase-in 0.3s ease-out;
+}
+
+/* Movement only: a fade would leave the text below AA contrast for a moment. */
+@keyframes phrase-in {
+  from {
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

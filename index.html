@@ -17,6 +17,11 @@
         <h1 class="title">AI Real Time Emotions Analysis Console</h1>
         <div class="intro">
           <p><strong class="badge">Sample data</strong> The scores, profiles and conversation are scripted. Only the camera and the voice waveform are live, once you turn them on.</p>
+          <div class="session" role="group" aria-label="Sample session">
+            <button class="button" id="sessionPlay" type="button">Play sample session</button>
+            <button class="button button--plain" id="sessionRestart" type="button" hidden>Restart</button>
+            <span id="sessionProgress">Line 9 of 9</span>
+          </div>
           <ul class="legend" aria-label="Bar colours">
             <li class="legend-patient">two highest scores, patient</li>
             <li class="legend-therapist">two highest scores, AI therapist</li>
@@ -52,67 +57,60 @@
           <section class="section text">
             <h2 class="title">Text Expressions</h2>
               <ul class="chat" tabindex="0" aria-label="Conversation transcript">
-                <li class="phrase">
-                  <strong class="speaker">Malcolm:</strong>
-                  Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.
-                </li>
-                <li class="phrase">
-                  <strong class="speaker">HelenAI:</strong>
-                  I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?
-                </li>
-                <li class="phrase">
-                  <strong class="speaker">Malcolm:</strong>
-                  It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.
-                </li>
-                <li class="phrase">
-                  <strong class="speaker">HelenAI:</strong>
-                  That sounds incredibly stressful. When you feel behind like that, what goes through your mind?
-                </li>
+                <li class="phrase"><strong class="speaker">Malcolm:</strong> Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.</li>
+                <li class="phrase"><strong class="speaker">HelenAI:</strong> I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?</li>
+                <li class="phrase"><strong class="speaker">Malcolm:</strong> It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.</li>
+                <li class="phrase"><strong class="speaker">HelenAI:</strong> That sounds incredibly stressful. When you feel behind like that, what goes through your mind?</li>
+                <li class="phrase"><strong class="speaker">Malcolm:</strong> That I’ll let everyone down. I lie awake at night going through the list again and again.</li>
+                <li class="phrase"><strong class="speaker">HelenAI:</strong> That is a heavy thing to carry at night. Is there one task on the list that would bring some relief if it were done or moved?</li>
+                <li class="phrase"><strong class="speaker">Malcolm:</strong> Probably the quarterly report. I could ask to move it by a week. I hadn’t really thought of asking.</li>
+                <li class="phrase"><strong class="speaker">HelenAI:</strong> Asking is a good first step. How does it feel to imagine that conversation with your manager?</li>
+                <li class="phrase"><strong class="speaker">Malcolm:</strong> A little scary, but lighter. I think I can do it tomorrow morning.</li>
               </ul>
           </section>
 
           <section class="section indicators facial">
             <h2 class="title">Facial State Emotions (FSE)</h2>
             <ul class="result-list">
-              <li class="result">
-                <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
-              </li>
               <li class="result result--accent">
+                <span class="name">Happy</span>
+                <div class="scale"><div class="progress" style="width: 56%;"></div></div>
+                <span class="value">56%</span>
+              </li>
+              <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                <span class="value">80%</span>
+                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+                <span class="value">20%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                <span class="value">15%</span>
+                <div class="scale"><div class="progress" style="width: 14%;"></div></div>
+                <span class="value">14%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                <span class="value">30%</span>
-              </li>
-              <li class="result">
-                <span class="name">Disgusted</span>
                 <div class="scale"><div class="progress" style="width: 5%;"></div></div>
                 <span class="value">5%</span>
               </li>
               <li class="result">
+                <span class="name">Disgusted</span>
+                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <span class="value">2%</span>
+              </li>
+              <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                <span class="value">11%</span>
+                <div class="scale"><div class="progress" style="width: 22%;"></div></div>
+                <span class="value">22%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                <span class="value">42%</span>
+                <div class="scale"><div class="progress" style="width: 48%;"></div></div>
+                <span class="value">48%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
+                <div class="scale"><div class="progress" style="width: 27%;"></div></div>
+                <span class="value">27%</span>
               </li>
             </ul>
           </section>
@@ -120,45 +118,45 @@
           <section class="section indicators voice">
             <h2 class="title">Voice State Emotions (VSE)</h2>
             <ul class="result-list">
-              <li class="result">
-                <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
-              </li>
               <li class="result result--accent">
+                <span class="name">Happy</span>
+                <div class="scale"><div class="progress" style="width: 50%;"></div></div>
+                <span class="value">50%</span>
+              </li>
+              <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                <span class="value">80%</span>
+                <div class="scale"><div class="progress" style="width: 24%;"></div></div>
+                <span class="value">24%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                <span class="value">15%</span>
+                <div class="scale"><div class="progress" style="width: 12%;"></div></div>
+                <span class="value">12%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                <span class="value">30%</span>
+                <div class="scale"><div class="progress" style="width: 6%;"></div></div>
+                <span class="value">6%</span>
               </li>
               <li class="result">
                 <span class="name">Disgusted</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                <span class="value">5%</span>
+                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <span class="value">2%</span>
               </li>
               <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                <span class="value">11%</span>
+                <div class="scale"><div class="progress" style="width: 28%;"></div></div>
+                <span class="value">28%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                <span class="value">42%</span>
+                <div class="scale"><div class="progress" style="width: 52%;"></div></div>
+                <span class="value">52%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
+                <div class="scale"><div class="progress" style="width: 26%;"></div></div>
+                <span class="value">26%</span>
               </li>
             </ul>
           </section>
@@ -166,45 +164,45 @@
           <section class="section indicators text">
             <h2 class="title">Text State Emotions (TSE)</h2>
             <ul class="result-list">
-              <li class="result">
-                <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
-              </li>
               <li class="result result--accent">
+                <span class="name">Happy</span>
+                <div class="scale"><div class="progress" style="width: 58%;"></div></div>
+                <span class="value">58%</span>
+              </li>
+              <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                <span class="value">80%</span>
+                <div class="scale"><div class="progress" style="width: 18%;"></div></div>
+                <span class="value">18%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                <span class="value">15%</span>
+                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+                <span class="value">10%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                <span class="value">30%</span>
+                <div class="scale"><div class="progress" style="width: 4%;"></div></div>
+                <span class="value">4%</span>
               </li>
               <li class="result">
                 <span class="name">Disgusted</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                <span class="value">5%</span>
+                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <span class="value">2%</span>
               </li>
               <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                <span class="value">11%</span>
+                <div class="scale"><div class="progress" style="width: 32%;"></div></div>
+                <span class="value">32%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                <span class="value">42%</span>
+                <div class="scale"><div class="progress" style="width: 40%;"></div></div>
+                <span class="value">40%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
+                <div class="scale"><div class="progress" style="width: 29%;"></div></div>
+                <span class="value">29%</span>
               </li>
             </ul>
           </section>
@@ -214,45 +212,45 @@
           <section class="section indicators state">
             <h2 class="title">State Emotions (SE), median</h2>
             <ul class="result-list">
-              <li class="result">
-                <span class="name">Happy</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
-              </li>
               <li class="result result--accent">
+                <span class="name">Happy</span>
+                <div class="scale"><div class="progress" style="width: 56%;"></div></div>
+                <span class="value">56%</span>
+              </li>
+              <li class="result">
                 <span class="name">Sad</span>
-                <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                <span class="value">80%</span>
+                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+                <span class="value">20%</span>
               </li>
               <li class="result">
                 <span class="name">Surprised</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                <span class="value">15%</span>
+                <div class="scale"><div class="progress" style="width: 12%;"></div></div>
+                <span class="value">12%</span>
               </li>
               <li class="result">
                 <span class="name">Angry</span>
-                <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                <span class="value">30%</span>
-              </li>
-              <li class="result">
-                <span class="name">Disgusted</span>
                 <div class="scale"><div class="progress" style="width: 5%;"></div></div>
                 <span class="value">5%</span>
               </li>
               <li class="result">
+                <span class="name">Disgusted</span>
+                <div class="scale"><div class="progress" style="width: 2%;"></div></div>
+                <span class="value">2%</span>
+              </li>
+              <li class="result">
                 <span class="name">Fearful</span>
-                <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                <span class="value">11%</span>
+                <div class="scale"><div class="progress" style="width: 28%;"></div></div>
+                <span class="value">28%</span>
               </li>
               <li class="result result--accent">
                 <span class="name">Neutral</span>
-                <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                <span class="value">42%</span>
+                <div class="scale"><div class="progress" style="width: 48%;"></div></div>
+                <span class="value">48%</span>
               </li>
               <li class="result">
                 <span class="name">Attention</span>
-                <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                <span class="value">10%</span>
+                <div class="scale"><div class="progress" style="width: 27%;"></div></div>
+                <span class="value">27%</span>
               </li>
             </ul>
           </section>
@@ -403,28 +401,28 @@
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Openness</span>
-                <div class="scale"><div class="progress" style="width: 85%;"></div></div>
-                <span class="value">85%</span>
+                <div class="scale"><div class="progress" style="width: 74%;"></div></div>
+                <span class="value">74%</span>
               </li>
               <li class="result">
                 <span class="name">Conscientiousness</span>
-                <div class="scale"><div class="progress" style="width: 20%;"></div></div>
-                <span class="value">20%</span>
+                <div class="scale"><div class="progress" style="width: 52%;"></div></div>
+                <span class="value">52%</span>
               </li>
               <li class="result">
                 <span class="name">Extraversion</span>
-                <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                <span class="value">15%</span>
-              </li>
-              <li class="result result--accent">
-                <span class="name">Agreeableness</span>
                 <div class="scale"><div class="progress" style="width: 60%;"></div></div>
                 <span class="value">60%</span>
               </li>
+              <li class="result result--accent">
+                <span class="name">Agreeableness</span>
+                <div class="scale"><div class="progress" style="width: 68%;"></div></div>
+                <span class="value">68%</span>
+              </li>
               <li class="result">
                 <span class="name">Neuroticism</span>
-                <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                <span class="value">5%</span>
+                <div class="scale"><div class="progress" style="width: 6%;"></div></div>
+                <span class="value">6%</span>
               </li>
             </ul>
             <article class="description">
@@ -437,6 +435,6 @@
     </main>
 
     <script type="module" src="js/media.js"></script>
-    <script type="module" src="js/correlation.js"></script>
+    <script type="module" src="js/playback.js"></script>
 </body>
 </html>

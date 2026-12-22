@@ -4,12 +4,14 @@
 
 Front-end of a console for real-time emotion analysis during a conversation with an AI therapist. The page shows the user's live camera and microphone input next to panels with facial, voice and text emotion scores, personality and character profiles, and the AI therapist's communication model.
 
-I built this front-end. Later an acquaintance connected it to voice and video emotion-recognition models. This repository contains the UI only: the camera and microphone streams are live, while the emotion scores, profiles and chat transcript are static sample values in the HTML.
+I built this front-end. Later an acquaintance connected it to voice and video emotion-recognition models. This repository contains the UI only: the camera and microphone streams are live, while the emotion scores, profiles and conversation are a scripted sample session, marked "Sample data" on the page.
 
 **Live demo:** https://tkachukrr.github.io/emotion-analysis-console/ (camera and microphone are optional and start only from a button)
 
 ## Features
 
+- **Sample session**: the conversation plays line by line, and after each line of the patient the facial, voice and text scores, the AI therapist's state model and the state corner of the chart change. Pause, Continue and Restart are always at hand; with `prefers-reduced-motion` it starts only from the button.
+- **State emotions are calculated**, not stored: each one is the median of its facial, voice and text score.
 - **Camera and microphone on request**: nothing starts until you press "Turn on camera and microphone"; the streams stay in the browser and "Turn off" stops them.
 - **Live camera preview** via `navigator.mediaDevices.getUserMedia({ video: true })`. Without a camera, or when access is denied, the box says so instead of staying empty; the same goes for the microphone.
 - **Live voice waveform**: the microphone stream goes through the Web Audio API (`AnalyserNode`) and is drawn on a `<canvas>` with `requestAnimationFrame`.
@@ -39,7 +41,7 @@ Lighthouse: accessibility 0.89 → 1.00, best practices 0.93 → 1.00, SEO 0.90 
 ## Tech stack
 
 - HTML5, CSS3 (nested CSS, Google Fonts: Rubik)
-- Vanilla JavaScript: MediaDevices API, Web Audio API, Canvas 2D
+- Vanilla JavaScript, ES modules: MediaDevices API, Web Audio API, Canvas 2D
 
 ## Run locally
 
@@ -51,9 +53,18 @@ npx serve .      # or: python3 -m http.server
 
 Open the printed URL; camera and microphone are optional.
 
+## Code map
+
+- `index.html`: the page, holding the last step of the sample session, so it is complete without JavaScript
+- `styles.css`: layout, panels, motion
+- `js/sample-session.js`: the scripted lines and scores
+- `js/playback.js`: play, pause, restart and updating the panels
+- `js/correlation.js`: the correlation chart
+- `js/media.js`: camera and microphone
+
 ## Quality checks
 
-`.github/workflows/quality.yml` runs on every pull request and push to `main`: a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages.
+`.github/workflows/quality.yml` runs on every pull request and push to `main`: a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
 
 ## Architecture decisions
 
