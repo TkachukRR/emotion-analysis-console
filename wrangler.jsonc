@@ -18,5 +18,15 @@
 
   // Whole site: a daily cap, counted in one place (see api/src/daily-quota.js).
   "durable_objects": { "bindings": [{ "name": "DAILY_QUOTA", "class_name": "DailyQuota" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyQuota"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyQuota"] }],
+
+  // Cloudflare builds a preview of every other branch, with counters of its own.
+  "previews": {
+    "ai": { "binding": "AI" },
+    "vars": { "ALLOWED_ORIGIN": "https://tkachukrr.github.io" },
+    "ratelimits": [
+      { "name": "VISITOR_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+    ],
+    "durable_objects": { "bindings": [{ "name": "DAILY_QUOTA", "class_name": "DailyQuota" }] }
+  }
 }
