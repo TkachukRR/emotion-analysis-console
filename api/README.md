@@ -1,0 +1,32 @@
+# Emotion analysis API
+
+A small Cloudflare Worker between the page and the models on [Workers AI](https://developers.cloudflare.com/workers-ai/). The models are reached through a binding, so there is no API key in the page, in this repository or in the Worker's settings.
+
+| Step | Model | Input |
+|---|---|---|
+| Speech to text | `whisper-large-v3-turbo` | the recording |
+| Scores for face, voice, text and the therapist's manner | `clef-omni` | the picture, the recording and the conversation |
+| The therapist's reply | `gemma-4-26b-a4b-it` | the conversation |
+
+## Routes
+
+- `GET /status`: 200 while today's allowance lasts, otherwise 503.
+- `POST /analyse`: `{ image?, audio?, text?, history? }` with a JPEG and a WAV as data URLs; a recording or a text is required. Answers `{ words, reply, facial, voice, text, therapist }`. The scores are whole percents, and `facial` or `voice` is `null` when there was nothing to judge.
+
+Errors are `{ error }`: 400 `bad-request`, 403 `forbidden-origin`, 413 `too-large`, 422 `no-speech`, 429 `too-many-requests`, 503 `daily-limit` or `model-unavailable`.
+
+## Limits
+
+- 5 messages a minute from one IP address (approximate, counted per Cloudflare location).
+- 150 analyses a day for the whole site, counted in a Durable Object. It keeps the free plan's 10,000 neurons a day from running out.
+- Only the published page's origin is served. This stops other websites, not scripts; the daily cap covers those.
+
+Recordings, pictures and conversations are not stored or logged by the Worker.
+
+## Run
+
+```bash
+npm test         # no packages to install
+npm run dev      # http://localhost:8787, calls the real models: needs a Cloudflare login
+npm run deploy
+```
