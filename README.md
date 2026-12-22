@@ -17,6 +17,7 @@ I built this front-end. Later an acquaintance connected it to voice and video em
 - **Emotions & Traits Correlation** chart drawn on `<canvas>`.
 - **Core / State Therapist AI Model** panels with Big Five traits.
 - **Chat transcript** panel (text expressions).
+- **Responsive layout**: one column on a phone, two on a tablet, three on a laptop or wider screen, with no sideways scrolling from 320 px.
 
 ## Problems and solutions
 

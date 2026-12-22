@@ -18,372 +18,360 @@
       </div>
     </header>
     <main class="main">
-        <div class="container">
-          <div class="wrapper flex-row">
-            <div class="flex-row">
-              <div class="flex-col">
-                <div class="flex-row">
-                  <section class="section video">
-                    <h2 class="title">Facial Expressions</h2>
-                      <div class="stream">
-                        <video id="videoElement" autoplay playsinline aria-label="Live camera preview"></video>
-                        <p class="media-status" id="videoStatus" role="status"></p>
-                      </div>
-                  </section>
-  
-                  <div class="flex-col">
-                    <section class="section audio">
-                      <h2 class="title">Voice Expressions</h2>
-                        <div class="stream">
-                          <canvas id="visualizer" width="323" height="235" role="img" aria-label="Live microphone waveform"></canvas>
-                          <p class="media-status" id="audioStatus" role="status"></p>
-                        </div>
-                    </section>
-      
-                    <section class="section text">
-                      <h2 class="title">Text Expressions</h2>
-                        <ul class="chat" tabindex="0" aria-label="Conversation transcript">
-                          <li class="phrase">
-                            <strong class="speaker">Malcolm:</strong>
-                            Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.
-                          </li>
-                          <li class="phrase">
-                            <strong class="speaker">HelenAI:</strong>
-                            I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?
-                          </li>
-                          <li class="phrase">
-                            <strong class="speaker">Malcolm:</strong>
-                            It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.
-                          </li>
-                          <li class="phrase">
-                            <strong class="speaker">HelenAI:</strong>
-                            That sounds incredibly stressful. When you feel
-                          </li>
-                        </ul>
-                    </section>
-                  </div>
-                </div>
-
-                <div class="flex-row">
-                  <section class="section indicators facial">
-                    <h2 class="title">Facial State Emotions (FSE)</h2>
-                    <ul class="result-list">
-                      <li class="result">
-                          <h3 class="name">Happy</h3>
-                          <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                      </li>
-                      <li class="result result--accent">
-                          <h3 class="name">Sad</h3>
-                          <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Surprised</h3>
-                          <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Angry</h3>
-                          <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Disgusted</h3>
-                          <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Feared</h3>
-                          <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                      </li>
-                      <li class="result result--accent">
-                          <h3 class="name">Neutral</h3>
-                          <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Attention</h3>
-                          <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                      </li>
-                    </ul>
-                  </section>
-    
-                  <section class="section indicators voice">
-                    <h2 class="title">Voice State Emotions (VSE)</h2>
-                    <ul class="result-list">
-                      <li class="result">
-                          <h3 class="name">Happy</h3>
-                          <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                      </li>
-                      <li class="result result--accent">
-                          <h3 class="name">Sad</h3>
-                          <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Surprised</h3>
-                          <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Angry</h3>
-                          <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Disgusted</h3>
-                          <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Feared</h3>
-                          <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                      </li>
-                      <li class="result result--accent">
-                          <h3 class="name">Neutral</h3>
-                          <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Attention</h3>
-                          <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                      </li>
-                    </ul>
-                  </section>
-    
-                  <section class="section indicators text">
-                    <h2 class="title">Text State Emotions (TSE)</h2>
-                    <ul class="result-list">
-                      <li class="result">
-                          <h3 class="name">Happy</h3>
-                          <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                      </li>
-                      <li class="result result--accent">
-                          <h3 class="name">Sad</h3>
-                          <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Surprised</h3>
-                          <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Angry</h3>
-                          <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Disgusted</h3>
-                          <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Feared</h3>
-                          <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                      </li>
-                      <li class="result result--accent">
-                          <h3 class="name">Neutral</h3>
-                          <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                      </li>
-                      <li class="result">
-                          <h3 class="name">Attention</h3>
-                          <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                      </li>
-                    </ul>
-                  </section>
-                </div>
+      <div class="container layout">
+        <div class="live">
+          <section class="section video">
+            <h2 class="title">Facial Expressions</h2>
+              <div class="stream">
+                <video id="videoElement" autoplay playsinline aria-label="Live camera preview"></video>
+                <p class="media-status" id="videoStatus" role="status"></p>
               </div>
-            </div>
+          </section>
 
-            <div class="flex-row">
-              <div class="flex-col">
-                <section class="section indicators state">
-                  <h2 class="title">State Emotions (SE) (mediana)</h2>
-                  <ul class="result-list">
-                    <li class="result">
-                        <h3 class="name">Happy</h3>
-                        <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Sad</h3>
-                        <div class="scale"><div class="progress" style="width: 80%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Surprised</h3>
-                        <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Angry</h3>
-                        <div class="scale"><div class="progress" style="width: 30%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Disgusted</h3>
-                        <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Feared</h3>
-                        <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Neutral</h3>
-                        <div class="scale"><div class="progress" style="width: 42%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Attention</h3>
-                        <div class="scale"><div class="progress" style="width: 10%;"></div></div>
-                    </li>
-                  </ul>
-                </section>
-  
-                <section class="section indicators trait">
-                  <h2 class="title">Trait Emotions (TE)</h2>
-                  <ul class="result-list">
-                    <li class="result">
-                        <h3 class="name">Neuroticism</h3>
-                        <div class="scale"><div class="progress" style="width: 85%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Extraversion</h3>
-                        <div class="scale"><div class="progress" style="width: 20%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Openness to Experience</h3>
-                        <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Agreeableness</h3>
-                        <div class="scale"><div class="progress" style="width: 60%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Conscientiousness</h3>
-                        <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Emotional Stability</h3>
-                        <div class="scale"><div class="progress" style="width: 11%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Self-Control</h3>
-                        <div class="scale"><div class="progress" style="width: 32%;"></div></div>
-                    </li>
-                  </ul>
-                </section>
-  
-                <section class="section indicators trait">
-                  <h2 class="title">Personality Profile (PP)</h2>
-                  <h3 class="sub">Protagonist <strong>ENFJ-A</strong></h3>
-                  <ul class="result-list">
-                    <li class="result">
-                        <h3 class="name">Openness</h3>
-                        <div class="scale"><div class="progress" style="width: 85%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Conscientiousness</h3>
-                        <div class="scale"><div class="progress" style="width: 20%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Extraversion</h3>
-                        <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Agreeableness</h3>
-                        <div class="scale"><div class="progress" style="width: 60%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Neuroticism</h3>
-                        <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                    </li>
-                  </ul>
-                </section>
-  
-                <section class="section indicators character">
-                  <h2 class="title">Character (CH)</h2>
-                  <h3 class="sub">Melancholic</h3>
-                  <ul class="result-list">
-                    <li class="result">
-                      honest
-                    </li>
-                    <li class="result">
-                      introverted
-                    </li>
-                    <li class="result">
-                      idealist
-                    </li>
-                    <li class="result">
-                        analytical
-                    </li>
-                    <li class="result">
-                      pessimist
-                    </li>
-                  </ul>
-                </section>
+          <section class="section audio">
+            <h2 class="title">Voice Expressions</h2>
+              <div class="stream">
+                <canvas id="visualizer" width="323" height="235" role="img" aria-label="Live microphone waveform"></canvas>
+                <p class="media-status" id="audioStatus" role="status"></p>
               </div>
+          </section>
 
-              <div class="flex-col">
-                <section class="section correlation">
-                  <h2 class="title">Emotions & Traits Correlation</h2>
-                  <div class="visualization">
-                    <div class="top">
-                      <div class="corner">
-                        <div class="short">(SE)</div>
-                        State Emotions
-                      </div>
-                    </div>
-                    <div class="midle">
-                      <div class="left">
-                        <div class="corner">
-                          <div class="short">(TE)</div>
-                          Trait Emotions
-                        </div>
-                      </div>
-                      <div class="wrapper">
-                        <canvas id="canvasQuadrilateral" width="122" height="122" role="img" aria-label="Correlation of state emotions, personality profile, character and trait emotions"></canvas>
-                      </div>
-                      <div class="right">
-                        <div class="corner">
-                          <div class="short">(PP)</div>
-                          Personality Profile
-                        </div>
-                      </div>
-                    </div>
-                    <div class="bottom">
-                      <div class="corner">
-                        <div class="short">(CH)</div>
-                        Character
-                      </div>
-                    </div>
-                    <div class="footer">
-                      <div class="text">Position: -79 mm / 16mm / 331 mm</div> 
-                      <div class="text">Orientation: -7° / -3° / -3°</div>
-                    </div>
-                  </div>
-                </section>
+          <section class="section text">
+            <h2 class="title">Text Expressions</h2>
+              <ul class="chat" tabindex="0" aria-label="Conversation transcript">
+                <li class="phrase">
+                  <strong class="speaker">Malcolm:</strong>
+                  Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.
+                </li>
+                <li class="phrase">
+                  <strong class="speaker">HelenAI:</strong>
+                  I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?
+                </li>
+                <li class="phrase">
+                  <strong class="speaker">Malcolm:</strong>
+                  It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.
+                </li>
+                <li class="phrase">
+                  <strong class="speaker">HelenAI:</strong>
+                  That sounds incredibly stressful. When you feel
+                </li>
+              </ul>
+          </section>
 
-                <section class="section therapist-core">
-                  <h2 class="title">Core Therapist AI Model (CTM)</h2>
-                  <h3 class="sub">Empathetic</h3>
-                </section>
+          <section class="section indicators facial">
+            <h2 class="title">Facial State Emotions (FSE)</h2>
+            <ul class="result-list">
+              <li class="result">
+                  <h3 class="name">Happy</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Sad</h3>
+                  <div class="scale"><div class="progress" style="width: 80%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Surprised</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Angry</h3>
+                  <div class="scale"><div class="progress" style="width: 30%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Disgusted</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Feared</h3>
+                  <div class="scale"><div class="progress" style="width: 11%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Neutral</h3>
+                  <div class="scale"><div class="progress" style="width: 42%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Attention</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+            </ul>
+          </section>
 
-                <section class="section indicators therapist-state">
-                  <h2 class="title">Core Therapist AI Model (STM)</h2>
-                  <ul class="result-list">
-                    <li class="result result--accent">
-                        <h3 class="name">Openness</h3>
-                        <div class="scale"><div class="progress" style="width: 85%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Conscientiousness</h3>
-                        <div class="scale"><div class="progress" style="width: 20%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Extraversion</h3>
-                        <div class="scale"><div class="progress" style="width: 15%;"></div></div>
-                    </li>
-                    <li class="result result--accent">
-                        <h3 class="name">Agreeableness</h3>
-                        <div class="scale"><div class="progress" style="width: 60%;"></div></div>
-                    </li>
-                    <li class="result">
-                        <h3 class="name">Neuroticism</h3>
-                        <div class="scale"><div class="progress" style="width: 5%;"></div></div>
-                    </li>
-                  </ul>
-                  <article class="description">
-                    <p class="part">Core TherapistAI Model (CTM) reflects the patient's permanent personality and character traits. Based on detailed information about the patient, such as his personality profile, character traits and emotional traits, we select one of the main communication profiles.</p>
-                    <p class="part">State TherapistAI Models (STM) adapt to the patient's current emotional state (state emotions). These profiles are activated depending on the patient's current responses and may change during the session.</p>
-                  </article>
-                </section>
-              </div>
-            </div>
-          </div>
+          <section class="section indicators voice">
+            <h2 class="title">Voice State Emotions (VSE)</h2>
+            <ul class="result-list">
+              <li class="result">
+                  <h3 class="name">Happy</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Sad</h3>
+                  <div class="scale"><div class="progress" style="width: 80%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Surprised</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Angry</h3>
+                  <div class="scale"><div class="progress" style="width: 30%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Disgusted</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Feared</h3>
+                  <div class="scale"><div class="progress" style="width: 11%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Neutral</h3>
+                  <div class="scale"><div class="progress" style="width: 42%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Attention</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section indicators text">
+            <h2 class="title">Text State Emotions (TSE)</h2>
+            <ul class="result-list">
+              <li class="result">
+                  <h3 class="name">Happy</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Sad</h3>
+                  <div class="scale"><div class="progress" style="width: 80%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Surprised</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Angry</h3>
+                  <div class="scale"><div class="progress" style="width: 30%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Disgusted</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Feared</h3>
+                  <div class="scale"><div class="progress" style="width: 11%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Neutral</h3>
+                  <div class="scale"><div class="progress" style="width: 42%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Attention</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+            </ul>
+          </section>
         </div>
+
+        <div class="column">
+          <section class="section indicators state">
+            <h2 class="title">State Emotions (SE) (mediana)</h2>
+            <ul class="result-list">
+              <li class="result">
+                  <h3 class="name">Happy</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Sad</h3>
+                  <div class="scale"><div class="progress" style="width: 80%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Surprised</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Angry</h3>
+                  <div class="scale"><div class="progress" style="width: 30%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Disgusted</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Feared</h3>
+                  <div class="scale"><div class="progress" style="width: 11%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Neutral</h3>
+                  <div class="scale"><div class="progress" style="width: 42%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Attention</h3>
+                  <div class="scale"><div class="progress" style="width: 10%;"></div></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section indicators trait">
+            <h2 class="title">Trait Emotions (TE)</h2>
+            <ul class="result-list">
+              <li class="result">
+                  <h3 class="name">Neuroticism</h3>
+                  <div class="scale"><div class="progress" style="width: 85%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Extraversion</h3>
+                  <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Openness to Experience</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Agreeableness</h3>
+                  <div class="scale"><div class="progress" style="width: 60%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Conscientiousness</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Emotional Stability</h3>
+                  <div class="scale"><div class="progress" style="width: 11%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Self-Control</h3>
+                  <div class="scale"><div class="progress" style="width: 32%;"></div></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section indicators trait">
+            <h2 class="title">Personality Profile (PP)</h2>
+            <h3 class="sub">Protagonist <strong>ENFJ-A</strong></h3>
+            <ul class="result-list">
+              <li class="result">
+                  <h3 class="name">Openness</h3>
+                  <div class="scale"><div class="progress" style="width: 85%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Conscientiousness</h3>
+                  <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Extraversion</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Agreeableness</h3>
+                  <div class="scale"><div class="progress" style="width: 60%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Neuroticism</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section indicators character">
+            <h2 class="title">Character (CH)</h2>
+            <h3 class="sub">Melancholic</h3>
+            <ul class="result-list">
+              <li class="result">
+                honest
+              </li>
+              <li class="result">
+                introverted
+              </li>
+              <li class="result">
+                idealist
+              </li>
+              <li class="result">
+                  analytical
+              </li>
+              <li class="result">
+                pessimist
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="section correlation">
+            <h2 class="title">Emotions &amp; Traits Correlation</h2>
+            <div class="visualization">
+              <div class="top">
+                <div class="corner">
+                  <div class="short">(SE)</div>
+                  State Emotions
+                </div>
+              </div>
+              <div class="midle">
+                <div class="left">
+                  <div class="corner">
+                    <div class="short">(TE)</div>
+                    Trait Emotions
+                  </div>
+                </div>
+                <div class="wrapper">
+                  <canvas id="canvasQuadrilateral" width="122" height="122" role="img" aria-label="Correlation of state emotions, personality profile, character and trait emotions"></canvas>
+                </div>
+                <div class="right">
+                  <div class="corner">
+                    <div class="short">(PP)</div>
+                    Personality Profile
+                  </div>
+                </div>
+              </div>
+              <div class="bottom">
+                <div class="corner">
+                  <div class="short">(CH)</div>
+                  Character
+                </div>
+              </div>
+              <div class="footer">
+                <div class="text">Position: -79 mm / 16mm / 331 mm</div>
+                <div class="text">Orientation: -7° / -3° / -3°</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section therapist-core">
+            <h2 class="title">Core Therapist AI Model (CTM)</h2>
+            <h3 class="sub">Empathetic</h3>
+          </section>
+
+          <section class="section indicators therapist-state">
+            <h2 class="title">Core Therapist AI Model (STM)</h2>
+            <ul class="result-list">
+              <li class="result result--accent">
+                  <h3 class="name">Openness</h3>
+                  <div class="scale"><div class="progress" style="width: 85%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Conscientiousness</h3>
+                  <div class="scale"><div class="progress" style="width: 20%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Extraversion</h3>
+                  <div class="scale"><div class="progress" style="width: 15%;"></div></div>
+              </li>
+              <li class="result result--accent">
+                  <h3 class="name">Agreeableness</h3>
+                  <div class="scale"><div class="progress" style="width: 60%;"></div></div>
+              </li>
+              <li class="result">
+                  <h3 class="name">Neuroticism</h3>
+                  <div class="scale"><div class="progress" style="width: 5%;"></div></div>
+              </li>
+            </ul>
+            <article class="description">
+              <p class="part">Core TherapistAI Model (CTM) reflects the patient's permanent personality and character traits. Based on detailed information about the patient, such as his personality profile, character traits and emotional traits, we select one of the main communication profiles.</p>
+              <p class="part">State TherapistAI Models (STM) adapt to the patient's current emotional state (state emotions). These profiles are activated depending on the patient's current responses and may change during the session.</p>
+            </article>
+          </section>
+        </div>
+      </div>
     </main>
 
 
