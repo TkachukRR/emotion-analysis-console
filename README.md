@@ -1,21 +1,26 @@
-# AI Real-Time Emotions Analysis Console (UI)
+# AI Real-Time Emotions Analysis Console
 
 ![Console preview](docs/preview.png)
 
 Front-end of a console for real-time emotion analysis during a conversation with an AI therapist. The page shows the user's live camera and microphone input next to panels with facial, voice and text emotion scores, personality and character profiles, and the AI therapist's communication model.
 
-I built this front-end. Later an acquaintance connected it to voice and video emotion-recognition models. This repository contains the UI only: the camera and microphone streams are live, while the emotion scores, profiles and conversation are a scripted sample session, marked "Sample data" on the page.
+You write or record an answer; AI models score the face, the voice and the words, and HelenAI replies. When the AI service is unavailable, the page says so and offers a scripted demo, marked "Sample data".
+
+I first built this as a front-end only, and later an acquaintance connected it to voice and video emotion-recognition models of their own. The AI in this repository is a separate, newer part. The trait, personality and character panels are always sample content.
 
 **Live demo:** https://tkachukrr.github.io/emotion-analysis-console/ (camera and microphone are optional and start only from a button)
 
 ## Features
 
-- **Sample session**: the conversation plays line by line, and after each line of the patient the facial, voice and text scores, the AI therapist's state model and the state corner of the chart change. Pause, Continue and Restart are always at hand; with `prefers-reduced-motion` it starts only from the button.
-- **State emotions are calculated**, not stored: each one is the median of its facial, voice and text score.
-- **Camera and microphone on request**: nothing starts until you press "Turn on camera and microphone"; the streams stay in the browser and "Turn off" stops them.
+- **Live AI**: a text or up to 10 seconds of voice, plus one camera picture if the camera is on, goes to a small proxy ([api/](api/README.md)) and on to models on Cloudflare Workers AI. Without a camera or microphone those panels stay empty instead of showing invented numbers.
+- **Limits**: 5 answers a minute per visitor and 150 a day for the whole site, so the free plan is never exceeded.
+- **Fallback**: if the service is down or the daily limit is used up, the page shows "Service unavailable" and a "Run demo" button.
+- **Demo session**: the conversation plays line by line, and after each line of the patient the facial, voice and text scores, the AI therapist's state model and the state corner of the chart change. Pause, Continue and Restart are always at hand.
+- **State emotions are calculated**, not stored: each one is the median of the facial, voice and text scores available.
+- **Camera and microphone on request**: nothing starts until you press "Turn on camera and microphone"; nothing leaves the browser until you press "Send" or "Record", and "Turn off" stops the streams.
 - **Live camera preview** via `navigator.mediaDevices.getUserMedia({ video: true })`. Without a camera, or when access is denied, the box says so instead of staying empty; the same goes for the microphone.
 - **Live voice waveform**: the microphone stream goes through the Web Audio API (`AnalyserNode`) and is drawn on a `<canvas>` with `requestAnimationFrame`.
-- **Clear scores**: a "Sample data" label, a percentage on every bar and a legend; colour marks the two highest scores of a list (green for the patient, red for the AI therapist).
+- **Clear scores**: "Live AI" and "Sample data" labels, a percentage on every bar and a legend; colour marks the two highest scores of a list (green for the patient, red for the AI therapist).
 - **Emotion panels** with progress bars: facial, voice and text state emotions, state emotions (median) and trait emotions.
 - **Personality Profile** and **Character** panels.
 - **Emotions & Traits Correlation** chart drawn on `<canvas>`.
@@ -42,6 +47,7 @@ Lighthouse: accessibility 0.89 → 1.00, best practices 0.93 → 1.00, SEO 0.90 
 
 - HTML5, CSS3 (nested CSS, Google Fonts: Rubik)
 - Vanilla JavaScript, ES modules: MediaDevices API, Web Audio API, Canvas 2D
+- Back end: a Cloudflare Worker with Workers AI (`clef-omni`, `whisper-large-v3-turbo`, `gemma-4-26b-a4b-it`)
 
 ## Run locally
 
@@ -51,20 +57,24 @@ No build step. Serve the folder with any static server (camera and microphone ne
 npx serve .      # or: python3 -m http.server
 ```
 
-Open the printed URL; camera and microphone are optional.
+Open the printed URL; camera and microphone are optional. On `localhost` the page expects the proxy at `http://localhost:8787` (`npm run dev` in `api/`, page on port 8080); without it you see the "Service unavailable" state.
 
 ## Code map
 
 - `index.html`: the page, holding the last step of the sample session, so it is complete without JavaScript
 - `styles.css`: layout, panels, motion
 - `js/sample-session.js`: the scripted lines and scores
-- `js/playback.js`: play, pause, restart and updating the panels
+- `js/main.js`: chooses between the live AI and the demo
+- `js/live.js`, `js/recorder.js`, `js/service.js`: the live conversation, WAV recording and calls to the proxy
+- `js/playback.js`: the demo: play, pause, restart
+- `js/panels.js`: the transcript and score panels
+- `api/`: the proxy
 - `js/correlation.js`: the correlation chart
 - `js/media.js`: camera and microphone
 
 ## Quality checks
 
-`.github/workflows/quality.yml` runs on every pull request and push to `main`: a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
+`.github/workflows/quality.yml` runs on every pull request and push to `main`: the proxy's unit tests, a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages, and it checks the page while the sample session plays.
 
 ## Architecture decisions
 

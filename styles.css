@@ -134,6 +134,33 @@ ul {
   font-weight: 500;
 }
 
+.badge--live {
+  background: var(--color-accent-text);
+}
+
+.mode {
+  flex: 1 1 320px;
+}
+
+.service {
+  min-height: 21px; /* the line is there before the text, so nothing jumps */
+  margin-bottom: 6px;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+[data-mode="live"] .service,
+[data-mode="demo"] :is(.note-live, .sample-tag),
+[data-mode="live"] .note-demo {
+  display: none;
+}
+
+.sample-tag {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -304,6 +331,48 @@ ul {
     color: var(--color-ink);
     font-size: 14px;
   }
+}
+
+.answer {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+
+  label {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  input {
+    flex: 1 1 140px;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #767887;
+    border-radius: 8px;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 16px; /* below 16px iOS zooms the page on focus */
+
+    &:focus-visible {
+      outline: 3px solid var(--color-text);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answer-status:not(:empty) {
+  color: var(--color-ink);
+  font-size: 14px;
+}
+
+.answer-notice {
+  font-size: 12px;
 }
 
 /* ---------- Scores ---------- */
