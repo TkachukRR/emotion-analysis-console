@@ -1,3 +1,8 @@
 # Audit output
 .lighthouseci/
 .local/
+
+# Wrangler state
+.wrangler/
+.dev.vars
+node_modules/
