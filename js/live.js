@@ -1,9 +1,12 @@
 // The live conversation. With the microphone on it is hands-free: each phrase
-// goes to the AI after a pause. Written answers work with or without it.
+// goes to the AI after a pause. Written answers work with or without it. The
+// face is scored in the browser all the time; only if that fails does a
+// picture go to the AI with each answer.
 
 import { countDown } from './countdown.js';
+import { watchFace } from './face.js';
 import { listen } from './listener.js';
-import { mediaOn, microphoneStream, takePicture, turnOffMedia } from './media.js';
+import { cameraVideo, mediaOn, microphoneStream, takePicture, turnOffMedia } from './media.js';
 import { addLine, clearPanels, showPanels } from './panels.js';
 import { analyse } from './service.js';
 
@@ -33,6 +36,8 @@ const timeWarning = document.getElementById('liveTimeWarning');
 
 let conversation = 0; // answers that arrive after the visitor left are dropped
 let history = [];
+let scores = {}; // the latest of each source
+let faceInBrowser = true;
 let waiting = [];
 let analysing = false;
 let stopSession = null;
@@ -56,7 +61,8 @@ async function send(turn, current) {
     if (current !== conversation) return false;
     addLine({ speaker: 'You', words: result.words });
     addLine({ speaker: 'HelenAI', words: result.reply });
-    showPanels(result);
+    scores = { ...result, facial: faceInBrowser ? scores.facial : result.facial };
+    showPanels(scores);
     history = [
       ...history,
       { role: 'user', words: result.words },
@@ -88,6 +94,28 @@ async function enqueue(turn) {
   if (current === conversation) analysing = false;
 }
 
+const pictureForAi = () => (faceInBrowser ? null : takePicture());
+
+function followFace(video) {
+  faceInBrowser = true;
+  const stopWatching = watchFace(video, {
+    onScores(facial) {
+      scores = { ...scores, facial };
+      showPanels(scores);
+    },
+    onFailure(error) {
+      console.warn('The face cannot be scored in the browser:', error);
+      faceInBrowser = false;
+    },
+  });
+  return () => {
+    stopWatching();
+    faceInBrowser = true;
+    scores = { ...scores, facial: null };
+    showPanels(scores);
+  };
+}
+
 function hearPhrases(microphone) {
   let picture = null;
   let pictureTimer = 0;
@@ -100,11 +128,11 @@ function hearPhrases(microphone) {
       }
       if (!analysing) status.textContent = 'Hearing you…';
       picture = null;
-      pictureTimer = setTimeout(() => (picture = takePicture()), PICTURE_DELAY);
+      pictureTimer = setTimeout(() => (picture = pictureForAi()), PICTURE_DELAY);
     },
     onPhrase(audio) {
       const spoken = waiting.filter((turn) => turn.audio);
-      if (spoken.length < MAX_WAITING) enqueue({ audio, image: picture ?? takePicture() });
+      if (spoken.length < MAX_WAITING) enqueue({ audio, image: picture ?? pictureForAi() });
     },
   });
   listening.catch((error) => {
@@ -120,6 +148,8 @@ function hearPhrases(microphone) {
 function startSession() {
   const microphone = microphoneStream();
   const stopListening = microphone ? hearPhrases(microphone) : () => {};
+  const video = cameraVideo();
+  const stopFace = video ? followFace(video) : () => {};
   timeBox.hidden = false;
   const stopCountdown = countDown(SESSION_MINUTES, {
     onTick(time, lastMinute) {
@@ -132,6 +162,7 @@ function startSession() {
   if (!analysing) showIdle();
   return () => {
     stopListening();
+    stopFace();
     stopCountdown();
     timeBox.hidden = true;
     timeWarning.textContent = '';
@@ -153,6 +184,7 @@ export function startLive() {
   turnOffMedia();
   conversation += 1;
   history = [{ role: 'assistant', words: GREETING }];
+  scores = {};
   waiting = [];
   analysing = false;
   clearPanels();
@@ -181,7 +213,7 @@ export function setUpLive(events) {
     const text = input.value.trim();
     if (!text || sendButton.disabled) return;
     setWriting(false);
-    enqueue({ text, image: takePicture() });
+    enqueue({ text, image: pictureForAi() });
   });
   document.addEventListener('mediachange', followMedia);
 }
