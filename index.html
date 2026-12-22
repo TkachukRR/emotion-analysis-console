@@ -11,16 +11,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-mode="demo">
     <header class="header">
       <div class="container">
         <h1 class="title">AI Real Time Emotions Analysis Console</h1>
         <div class="intro">
-          <p><strong class="badge">Sample data</strong> The scores, profiles and conversation are scripted. Only the camera and the voice waveform are live, once you turn them on.</p>
-          <div class="session" role="group" aria-label="Sample session">
-            <button class="button" id="sessionPlay" type="button">Play sample session</button>
+          <div class="mode">
+            <p class="service" id="serviceStatus" role="status"></p>
+            <p class="note-demo"><strong class="badge">Sample data</strong> The scores, profiles and conversation are scripted. Only the camera and the voice waveform are live, once you turn them on.</p>
+            <p class="note-live"><strong class="badge badge--live">Live AI</strong> AI models score your face, voice and words and answer as HelenAI. Panels marked “Sample” stay scripted.</p>
+          </div>
+          <div class="session" role="group" aria-label="Session">
+            <button class="button" id="sessionPlay" type="button">Run demo</button>
             <button class="button button--plain" id="sessionRestart" type="button" hidden>Restart</button>
-            <span id="sessionProgress">Line 9 of 9</span>
+            <span id="sessionProgress" hidden></span>
+            <button class="button button--plain" id="serviceButton" type="button" hidden>Try again</button>
           </div>
           <ul class="legend" aria-label="Bar colours">
             <li class="legend-patient">two highest scores, patient</li>
@@ -38,7 +43,7 @@
               <video id="videoElement" autoplay playsinline muted aria-label="Live camera preview" hidden></video>
               <div class="media-start" id="mediaStart">
                 <button class="button" id="mediaOn" type="button">Turn on camera and microphone</button>
-                <p>The picture and sound stay in your browser: nothing is recorded or sent.</p>
+                <p>The picture and sound stay in your browser until you send an answer to the AI yourself.</p>
               </div>
               <p class="media-status" id="videoStatus" role="status"></p>
               <button class="button button--small" id="mediaOff" type="button" hidden>Turn off</button>
@@ -67,6 +72,16 @@
                 <li class="phrase"><strong class="speaker">HelenAI:</strong> Asking is a good first step. How does it feel to imagine that conversation with your manager?</li>
                 <li class="phrase"><strong class="speaker">Malcolm:</strong> A little scary, but lighter. I think I can do it tomorrow morning.</li>
               </ul>
+              <form class="answer" id="answerForm" hidden>
+                <label for="answerText">Your answer</label>
+                <div class="answer-row">
+                  <input id="answerText" type="text" maxlength="500" autocomplete="off" aria-describedby="answerNotice">
+                  <button class="button" id="answerSend" type="submit">Send</button>
+                  <button class="button" id="answerRecord" type="button" hidden>Record</button>
+                </div>
+                <p class="answer-status" id="answerStatus" role="status"></p>
+                <p class="answer-notice" id="answerNotice">This analyses your emotions. “Send” and “Record” pass your words, up to 10 seconds of voice and one camera picture (if they are on) to Cloudflare Workers AI. This site stores none of it. The scores are guesses, and this is a demo, not therapy: leave out anything private.</p>
+              </form>
           </section>
 
           <section class="section indicators facial">
@@ -257,6 +272,7 @@
 
           <section class="section indicators trait">
             <h2 class="title">Trait Emotions (TE)</h2>
+            <p class="sample-tag">Sample</p>
             <ul class="result-list">
               <li class="result result--accent">
                 <span class="name">Neuroticism</span>
@@ -298,6 +314,7 @@
 
           <section class="section indicators trait">
             <h2 class="title">Personality Profile (PP)</h2>
+            <p class="sample-tag">Sample</p>
             <h3 class="sub">Protagonist <strong>ENFJ-A</strong></h3>
             <ul class="result-list">
               <li class="result result--accent">
@@ -330,6 +347,7 @@
 
           <section class="section indicators character">
             <h2 class="title">Character (CH)</h2>
+            <p class="sample-tag">Sample</p>
             <h3 class="sub">Melancholic</h3>
             <ul class="result-list">
               <li class="result">
@@ -354,6 +372,7 @@
         <div class="column">
           <section class="section correlation">
             <h2 class="title">Emotions &amp; Traits Correlation</h2>
+            <p class="sample-tag">Sample, except State Emotions</p>
             <div class="visualization">
               <div class="top">
                 <div class="corner">
@@ -393,6 +412,7 @@
 
           <section class="section therapist-core">
             <h2 class="title">Core Therapist AI Model (CTM)</h2>
+            <p class="sample-tag">Sample</p>
             <h3 class="sub">Empathetic</h3>
           </section>
 
@@ -435,6 +455,6 @@
     </main>
 
     <script type="module" src="js/media.js"></script>
-    <script type="module" src="js/playback.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

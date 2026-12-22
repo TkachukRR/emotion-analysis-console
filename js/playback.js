@@ -1,9 +1,8 @@
 // Plays the sample session: the conversation goes line by line and the panels
-// follow it. It starts by itself unless the visitor prefers reduced motion;
-// until then the page shows the end of the session, which is what index.html holds.
+// follow it. It starts only from the "Run demo" button.
 
 import { LINES, START } from './sample-session.js';
-import { drawCorrelation } from './correlation.js';
+import { addLine, showPanels } from './panels.js';
 
 const chat = document.querySelector('.chat');
 const playButton = document.getElementById('sessionPlay');
@@ -13,46 +12,11 @@ const progress = document.getElementById('sessionProgress');
 let next = LINES.length;
 let timer = 0;
 
-/** The middle value of the three sources. */
-const median = (values) => [...values].sort((a, b) => a - b)[1];
-
-const stateScores = ({ facial, voice, text }) =>
-  facial.map((score, i) => median([score, voice[i], text[i]]));
-
-function showScores(panel, scores) {
-  const secondHighest = [...scores].sort((a, b) => b - a)[1];
-  document.querySelectorAll(`.indicators.${panel} .result`).forEach((row, i) => {
-    row.classList.toggle('result--accent', scores[i] >= secondHighest);
-    row.querySelector('.progress').style.width = `${scores[i]}%`;
-    row.querySelector('.value').textContent = `${scores[i]}%`;
-  });
-}
-
-function showPanels(scores) {
-  const state = stateScores(scores);
-  showScores('facial', scores.facial);
-  showScores('voice', scores.voice);
-  showScores('text', scores.text);
-  showScores('state', state);
-  showScores('therapist-state', scores.therapist);
-  drawCorrelation(state);
-}
-
-function addLine({ speaker, words }) {
-  const phrase = document.createElement('li');
-  phrase.className = 'phrase';
-  const name = document.createElement('strong');
-  name.className = 'speaker';
-  name.textContent = `${speaker}:`;
-  phrase.append(name, ` ${words}`);
-  chat.append(phrase);
-  chat.scrollTop = chat.scrollHeight;
-}
-
 function showControls() {
   const finished = next === LINES.length;
-  playButton.textContent = timer ? 'Pause' : finished ? 'Play sample session' : 'Continue';
+  playButton.textContent = timer ? 'Pause' : finished ? 'Run demo' : 'Continue';
   restartButton.hidden = finished;
+  progress.hidden = false;
   progress.textContent = `Line ${next} of ${LINES.length}`;
 }
 
@@ -83,19 +47,36 @@ function restart() {
   showControls();
 }
 
-playButton.addEventListener('click', () => {
-  if (timer) pause();
-  else if (next === LINES.length) restart();
-  else step();
-});
-restartButton.addEventListener('click', () => {
-  restart();
-  playButton.focus();
-});
-
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+/** The end of the session with its scores: what index.html holds without JavaScript. */
+export function showLastStep() {
+  clearTimeout(timer);
+  timer = 0;
+  next = LINES.length;
+  chat.replaceChildren();
+  LINES.forEach(addLine);
   showPanels(LINES.at(-1));
   showControls();
-} else {
-  restart();
+}
+
+/** Stops the session and leaves only the button that starts it. */
+export function leaveDemo() {
+  clearTimeout(timer);
+  timer = 0;
+  next = LINES.length;
+  showControls();
+  progress.hidden = true;
+}
+
+/** @param {() => void} onStart called before the session starts from the beginning */
+export function setUpDemo(onStart) {
+  playButton.addEventListener('click', () => {
+    if (timer) return pause();
+    if (next < LINES.length) return step();
+    onStart();
+    restart();
+  });
+  restartButton.addEventListener('click', () => {
+    restart();
+    playButton.focus();
+  });
 }
