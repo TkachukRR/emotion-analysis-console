@@ -57,7 +57,8 @@ export const pl = {
     'Za dużo odpowiedzi w ciągu minuty. Poczekaj chwilę i spróbuj ponownie.',
   'No words were heard. Try again a little louder, or write your answer.':
     'Nie słychać słów. Powiedz trochę głośniej albo napisz odpowiedź.',
-  'This answer could not be read. Try again.': 'Nie udało się odczytać tej odpowiedzi. Spróbuj ponownie.',
+  'This answer could not be read. Try again.':
+    'Nie udało się odczytać tej odpowiedzi. Spróbuj ponownie.',
   'This answer is too long. Try a shorter one.': 'Ta odpowiedź jest za długa. Spróbuj krótszej.',
   'Malcolm:': 'Malcolm:',
   'You:': 'Ty:',
@@ -122,9 +123,9 @@ export const pl = {
   'Core Therapist AI Model (CTM)': 'Główny model terapeuty AI (CTM)',
   Empathetic: 'Empatyczny',
   'State Therapist AI Model (STM)': 'Chwilowy model terapeuty AI (STM)',
-  'The Core Therapist AI Model (CTM) reflects the patient\'s permanent personality and character traits. Based on detailed information about the patient, such as their personality profile, character traits and emotional traits, we select one of the main communication profiles.':
+  "The Core Therapist AI Model (CTM) reflects the patient's permanent personality and character traits. Based on detailed information about the patient, such as their personality profile, character traits and emotional traits, we select one of the main communication profiles.":
     'Główny model terapeuty AI (CTM) odpowiada stałym cechom osobowości i charakteru pacjenta. Na podstawie szczegółowych informacji o pacjencie, takich jak profil osobowości, cechy charakteru i cechy emocjonalne, wybieramy jeden z głównych profili komunikacji.',
-  'State Therapist AI Models (STM) adapt to the patient\'s current emotional state (state emotions). These profiles are activated depending on the patient\'s current responses and may change during the session.':
+  "State Therapist AI Models (STM) adapt to the patient's current emotional state (state emotions). These profiles are activated depending on the patient's current responses and may change during the session.":
     'Chwilowe modele terapeuty AI (STM) dostosowują się do bieżącego stanu emocjonalnego pacjenta (emocje chwilowe). Te profile włączają się zależnie od bieżących odpowiedzi pacjenta i mogą się zmieniać w trakcie sesji.',
   Session: 'Sesja',
   'Bar colours': 'Kolory pasków',

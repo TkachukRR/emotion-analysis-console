@@ -2,7 +2,9 @@
 // page can explain.
 
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
-const API_URL = LOCAL ? 'http://localhost:8787' : 'https://emotion-analysis-api.roman-tk-dev.workers.dev';
+const API_URL = LOCAL
+  ? 'http://localhost:8787'
+  : 'https://emotion-analysis-api.roman-tk-dev.workers.dev';
 
 const STATUS_TIMEOUT = 6000;
 const ANALYSIS_TIMEOUT = 40000;
@@ -18,7 +20,10 @@ async function call(path, timeout, options) {
   let response;
   let body;
   try {
-    response = await fetch(`${API_URL}${path}`, { ...options, signal: AbortSignal.timeout(timeout) });
+    response = await fetch(`${API_URL}${path}`, {
+      ...options,
+      signal: AbortSignal.timeout(timeout),
+    });
     body = await response.json();
   } catch {
     throw new ServiceError('unreachable');

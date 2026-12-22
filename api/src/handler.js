@@ -8,7 +8,9 @@ const failure = (status, error, headers) => json(status, { error }, headers);
 const quota = (env) => env.DAILY_QUOTA.get(env.DAILY_QUOTA.idFromName('site'));
 
 async function status(env, cors) {
-  return (await quota(env).hasRoom()) ? json(200, { ok: true }, cors) : failure(503, 'daily-limit', cors);
+  return (await quota(env).hasRoom())
+    ? json(200, { ok: true }, cors)
+    : failure(503, 'daily-limit', cors);
 }
 
 async function analyseTurn(request, env, cors) {
@@ -16,7 +18,8 @@ async function analyseTurn(request, env, cors) {
   const { success } = await env.VISITOR_LIMIT.limit({ key: visitor });
   if (!success) return failure(429, 'too-many-requests', { ...cors, 'Retry-After': '60' });
 
-  if (Number(request.headers.get('Content-Length')) > MAX_BODY) return failure(413, 'too-large', cors);
+  if (Number(request.headers.get('Content-Length')) > MAX_BODY)
+    return failure(413, 'too-large', cors);
   const body = await request.text();
   if (body.length > MAX_BODY) return failure(413, 'too-large', cors);
 
@@ -44,7 +47,11 @@ export async function handle(request, env) {
   const origin = request.headers.get('Origin');
   if (origin !== env.ALLOWED_ORIGIN) return failure(403, 'forbidden-origin');
 
-  const cors = { 'Access-Control-Allow-Origin': origin, Vary: 'Origin', 'Cache-Control': 'no-store' };
+  const cors = {
+    'Access-Control-Allow-Origin': origin,
+    Vary: 'Origin',
+    'Cache-Control': 'no-store',
+  };
   const { pathname } = new URL(request.url);
   const route = `${request.method} ${pathname}`;
 

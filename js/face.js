@@ -75,7 +75,9 @@ export function watchFace(video, { onScores, onFailure }) {
     if (stopped) return;
     if (face) {
       const now = toScores(face.expressions, face.landmarks.positions);
-      scores = scores ? now.map((score, i) => scores[i] * SMOOTHING + score * (1 - SMOOTHING)) : now;
+      scores = scores
+        ? now.map((score, i) => scores[i] * SMOOTHING + score * (1 - SMOOTHING))
+        : now;
       missed = 0;
     } else if ((missed += 1) >= LOST_AFTER) {
       scores = null;

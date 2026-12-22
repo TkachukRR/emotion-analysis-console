@@ -18,7 +18,8 @@ export const uk = {
   'Start a new live session': 'Почати нову живу сесію',
   'Line {line} of {total}': 'Репліка {line} з {total}',
   'Connecting to the AI service…': 'З’єднання із сервісом ШІ…',
-  'Service unavailable. You can run the demo instead.': 'Сервіс недоступний. Натомість можна запустити демо.',
+  'Service unavailable. You can run the demo instead.':
+    'Сервіс недоступний. Натомість можна запустити демо.',
   'Service unavailable: today’s free AI limit is used up. You can run the demo instead.':
     'Сервіс недоступний: сьогоднішній безкоштовний ліміт ШІ вичерпано. Натомість можна запустити демо.',
   'Today’s free AI limit is used up. Showing the demo.':
@@ -56,7 +57,8 @@ export const uk = {
     'Забагато відповідей за хвилину. Зачекайте трохи і спробуйте ще раз.',
   'No words were heard. Try again a little louder, or write your answer.':
     'Слів не почуто. Скажіть трохи гучніше або напишіть відповідь.',
-  'This answer could not be read. Try again.': 'Не вдалося прочитати цю відповідь. Спробуйте ще раз.',
+  'This answer could not be read. Try again.':
+    'Не вдалося прочитати цю відповідь. Спробуйте ще раз.',
   'This answer is too long. Try a shorter one.': 'Ця відповідь задовга. Спробуйте коротшу.',
   'Malcolm:': 'Малкольм:',
   'You:': 'Ви:',
@@ -121,9 +123,9 @@ export const uk = {
   'Core Therapist AI Model (CTM)': 'Основна модель ШІ-терапевта (CTM)',
   Empathetic: 'Емпатична',
   'State Therapist AI Model (STM)': 'Поточна модель ШІ-терапевта (STM)',
-  'The Core Therapist AI Model (CTM) reflects the patient\'s permanent personality and character traits. Based on detailed information about the patient, such as their personality profile, character traits and emotional traits, we select one of the main communication profiles.':
+  "The Core Therapist AI Model (CTM) reflects the patient's permanent personality and character traits. Based on detailed information about the patient, such as their personality profile, character traits and emotional traits, we select one of the main communication profiles.":
     'Основна модель ШІ-терапевта (CTM) відповідає сталим рисам особистості й характеру пацієнта. На основі докладної інформації про пацієнта, як-от профілю особистості, рис характеру та емоційних рис, ми обираємо один з основних профілів спілкування.',
-  'State Therapist AI Models (STM) adapt to the patient\'s current emotional state (state emotions). These profiles are activated depending on the patient\'s current responses and may change during the session.':
+  "State Therapist AI Models (STM) adapt to the patient's current emotional state (state emotions). These profiles are activated depending on the patient's current responses and may change during the session.":
     'Поточні моделі ШІ-терапевта (STM) підлаштовуються під емоційний стан пацієнта в цю мить (поточні емоції). Ці профілі вмикаються залежно від відповідей пацієнта і можуть змінюватися під час сесії.',
   Session: 'Сесія',
   'Bar colours': 'Кольори смужок',

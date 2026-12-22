@@ -16,7 +16,8 @@ export const START = {
 export const LINES = [
   {
     speaker: 'Malcolm',
-    words: 'Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.',
+    words:
+      'Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.',
     facial: [8, 66, 10, 22, 5, 28, 40, 20],
     voice: [6, 72, 8, 26, 4, 34, 34, 22],
     text: [5, 78, 6, 20, 5, 30, 28, 22],
@@ -24,11 +25,13 @@ export const LINES = [
   },
   {
     speaker: 'HelenAI',
-    words: 'I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?',
+    words:
+      'I’m sorry to hear that you’re feeling this way. Can you tell me more about what’s been particularly overwhelming at work?',
   },
   {
     speaker: 'Malcolm',
-    words: 'It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.',
+    words:
+      'It’s just the sheer volume of tasks. I have deadlines piling up, and my manager keeps adding more projects. I feel like I’m constantly behind and can’t catch up.',
     facial: [5, 70, 12, 52, 14, 36, 24, 23],
     voice: [4, 62, 14, 66, 12, 40, 20, 26],
     text: [3, 74, 8, 58, 16, 44, 16, 25],
@@ -36,11 +39,13 @@ export const LINES = [
   },
   {
     speaker: 'HelenAI',
-    words: 'That sounds incredibly stressful. When you feel behind like that, what goes through your mind?',
+    words:
+      'That sounds incredibly stressful. When you feel behind like that, what goes through your mind?',
   },
   {
     speaker: 'Malcolm',
-    words: 'That I’ll let everyone down. I lie awake at night going through the list again and again.',
+    words:
+      'That I’ll let everyone down. I lie awake at night going through the list again and again.',
     facial: [4, 82, 10, 20, 6, 60, 18, 22],
     voice: [3, 76, 12, 16, 5, 68, 20, 23],
     text: [2, 80, 6, 14, 6, 72, 12, 22],
@@ -48,11 +53,13 @@ export const LINES = [
   },
   {
     speaker: 'HelenAI',
-    words: 'That is a heavy thing to carry at night. Is there one task on the list that would bring some relief if it were done or moved?',
+    words:
+      'That is a heavy thing to carry at night. Is there one task on the list that would bring some relief if it were done or moved?',
   },
   {
     speaker: 'Malcolm',
-    words: 'Probably the quarterly report. I could ask to move it by a week. I hadn’t really thought of asking.',
+    words:
+      'Probably the quarterly report. I could ask to move it by a week. I hadn’t really thought of asking.',
     facial: [28, 40, 52, 8, 3, 26, 46, 30],
     voice: [24, 44, 46, 10, 3, 30, 50, 28],
     text: [30, 34, 48, 6, 2, 24, 44, 32],
@@ -60,7 +67,8 @@ export const LINES = [
   },
   {
     speaker: 'HelenAI',
-    words: 'Asking is a good first step. How does it feel to imagine that conversation with your manager?',
+    words:
+      'Asking is a good first step. How does it feel to imagine that conversation with your manager?',
   },
   {
     speaker: 'Malcolm',

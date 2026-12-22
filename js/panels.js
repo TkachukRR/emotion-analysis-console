@@ -45,7 +45,8 @@ function showChange(row, score) {
   const { mark } = bar;
   const last = bar.score;
   bar.score = score;
-  if (score === null || last === null) return mark.getAnimations().forEach((animation) => animation.cancel());
+  if (score === null || last === null)
+    return mark.getAnimations().forEach((animation) => animation.cancel());
 
   if (!mark.getAnimations().length) {
     if (Math.abs(score - last) < VISIBLE_CHANGE || reducedMotion()) return;

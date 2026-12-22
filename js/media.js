@@ -27,7 +27,10 @@ async function startCamera() {
     return true;
   } catch (err) {
     console.warn('Camera unavailable:', err);
-    setText(videoStatus, 'Camera unavailable. Allow camera access or connect a camera, then try again.');
+    setText(
+      videoStatus,
+      'Camera unavailable. Allow camera access or connect a camera, then try again.',
+    );
     return false;
   }
 }
@@ -49,7 +52,10 @@ async function startMicrophone() {
   } catch (err) {
     console.warn('Microphone unavailable:', err);
     audioHint.hidden = true;
-    setText(audioStatus, 'Microphone unavailable. Allow microphone access or connect a microphone, then try again.');
+    setText(
+      audioStatus,
+      'Microphone unavailable. Allow microphone access or connect a microphone, then try again.',
+    );
     return false;
   }
 }

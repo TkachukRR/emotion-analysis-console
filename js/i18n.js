@@ -17,7 +17,9 @@ export const interfaceLanguage = () => language;
 
 /** The browser's languages that the page has, most wanted first. */
 export const browserLanguages = () =>
-  navigator.languages.map((tag) => tag.split('-')[0]).filter((code) => Object.hasOwn(DICTIONARIES, code));
+  navigator.languages
+    .map((tag) => tag.split('-')[0])
+    .filter((code) => Object.hasOwn(DICTIONARIES, code));
 
 /** Fills {name} places after translating. */
 export function translate(source, values = {}) {

@@ -66,7 +66,12 @@ async function send(turn, current) {
   setText(status, 'Analysing your answer…');
   try {
     const { audio, ...rest } = turn;
-    const result = await analyse({ ...rest, audio: await audio, language: likelyLanguage(), history });
+    const result = await analyse({
+      ...rest,
+      audio: await audio,
+      language: likelyLanguage(),
+      history,
+    });
     if (current !== conversation) return false;
     addLine({ speaker: 'You', words: result.words, live: true });
     addLine({ speaker: 'HelenAI', words: result.reply, live: true });
@@ -141,8 +146,8 @@ function hearPhrases(microphone) {
       pictureTimer = setTimeout(() => (picture = pictureForAi()), PICTURE_DELAY);
     },
     onPhrase(audio) {
-      const spoken = waiting.filter((turn) => turn.audio);
-      if (spoken.length < MAX_WAITING) enqueue({ audio, image: picture ?? pictureForAi() });
+      const phrases = waiting.filter((turn) => turn.audio);
+      if (phrases.length < MAX_WAITING) enqueue({ audio, image: picture ?? pictureForAi() });
     },
   });
   listening.catch((error) => {

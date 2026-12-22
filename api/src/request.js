@@ -12,7 +12,8 @@ export class BadRequest extends Error {}
 
 function media(value, prefix, limit) {
   if (value == null) return null;
-  if (typeof value !== 'string' || !value.startsWith(prefix)) throw new BadRequest(`Expected ${prefix}`);
+  if (typeof value !== 'string' || !value.startsWith(prefix))
+    throw new BadRequest(`Expected ${prefix}`);
   if (value.length > limit) throw new BadRequest('Recording or picture is too large');
   return value;
 }

@@ -7,7 +7,14 @@ const IMAGE = 'data:image/jpeg;base64,AAAA';
 const AUDIO = 'data:audio/wav;base64,BBBB';
 
 /** Stands in for Cloudflare's bindings and records what the models were asked. */
-function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', face = 0.9, fail = false, guess = { language: 'en', language_probability: 0.9 } } = {}) {
+function fakeEnv({
+  room = true,
+  visitorAllowed = true,
+  speech = 'I am tired',
+  face = 0.9,
+  fail = false,
+  guess = { language: 'en', language_probability: 0.9 },
+} = {}) {
   const calls = [];
   const spent = [];
   return {
@@ -15,13 +22,20 @@ function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', fa
     spent,
     ALLOWED_ORIGIN: ORIGIN,
     VISITOR_LIMIT: { limit: async () => ({ success: visitorAllowed }) },
-    DAILY_QUOTA: { idFromName: (name) => name, get: () => ({ hasRoom: async () => room, take: async (cost) => room && Boolean(spent.push(cost)) }) },
+    DAILY_QUOTA: {
+      idFromName: (name) => name,
+      get: () => ({
+        hasRoom: async () => room,
+        take: async (cost) => room && Boolean(spent.push(cost)),
+      }),
+    },
     AI: {
       run: async (model, input) => {
         calls.push({ model, input });
         if (fail) throw new Error('out of neurons');
         if (model.includes('whisper')) return { text: speech, transcription_info: guess };
-        if (model.includes('gemma')) return { choices: [{ message: { content: ' That sounds hard. ' } }] };
+        if (model.includes('gemma'))
+          return { choices: [{ message: { content: ' That sounds hard. ' } }] };
         const answers = Object.fromEntries(
           Object.entries(input.questions).map(([id, { instructions }]) => [
             id,
@@ -47,23 +61,37 @@ const analyse = (env, body) => call(env, '/analyse', { method: 'POST', body });
 
 test('a recording with a picture gets scores for all three sources and a reply', async () => {
   const env = fakeEnv();
-  const response = await analyse(env, { image: IMAGE, audio: AUDIO, history: [{ role: 'user', words: 'Hi' }] });
+  const response = await analyse(env, {
+    image: IMAGE,
+    audio: AUDIO,
+    history: [{ role: 'user', words: 'Hi' }],
+  });
   const result = await response.json();
 
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), ORIGIN);
   assert.equal(result.words, 'I am tired');
   assert.equal(result.reply, 'That sounds hard.');
-  for (const source of ['facial', 'voice', 'text']) assert.deepEqual(result[source], Array(8).fill(26));
+  for (const source of ['facial', 'voice', 'text'])
+    assert.deepEqual(result[source], Array(8).fill(26));
   assert.deepEqual(result.therapist, Array(5).fill(26));
 
   assert.equal(env.calls[0].input.audio, 'BBBB');
   const scored = env.calls.filter(({ model }) => model.includes('clef')).map(({ input }) => input);
   assert.equal(scored.length, 3);
   // No source may see another one's input.
-  assert.ok(scored.some(({ images, audio, state }) => images && !audio && !state.includes('tired')));
-  assert.ok(scored.some(({ images, audio, state }) => audio && !images && !state.includes('tired')));
-  assert.ok(scored.some(({ images, audio, state }) => !images && !audio && state === 'Patient: Hi\nPatient: I am tired'));
+  assert.ok(
+    scored.some(({ images, audio, state }) => images && !audio && !state.includes('tired')),
+  );
+  assert.ok(
+    scored.some(({ images, audio, state }) => audio && !images && !state.includes('tired')),
+  );
+  assert.ok(
+    scored.some(
+      ({ images, audio, state }) =>
+        !images && !audio && state === 'Patient: Hi\nPatient: I am tired',
+    ),
+  );
 });
 
 const heardLanguages = (env) =>
@@ -118,7 +146,9 @@ test('text alone skips speech recognition and leaves face and voice empty', asyn
 });
 
 test('a picture without a face gives no facial scores', async () => {
-  const result = await (await analyse(fakeEnv({ face: 0.1 }), { text: 'Hello', image: IMAGE })).json();
+  const result = await (
+    await analyse(fakeEnv({ face: 0.1 }), { text: 'Hello', image: IMAGE })
+  ).json();
   assert.equal(result.facial, null);
 });
 
@@ -160,13 +190,26 @@ test('a model failure is a 503 without details', async () => {
 });
 
 test('bad input is refused before any model runs', async () => {
-  const bodies = ['{', 'null', {}, { text: 5 }, { text: '  ' }, { text: 'Hi', language: 'ru' }, { text: 'Hi', language: 'toString' }, { audio: 'https://example.com/a.wav' }, { text: 'Hi', image: 'data:image/svg+xml,x' }];
+  const bodies = [
+    '{',
+    'null',
+    {},
+    { text: 5 },
+    { text: '  ' },
+    { text: 'Hi', language: 'ru' },
+    { text: 'Hi', language: 'toString' },
+    { audio: 'https://example.com/a.wav' },
+    { text: 'Hi', image: 'data:image/svg+xml,x' },
+  ];
   for (const body of bodies) {
     const env = fakeEnv();
     assert.equal((await analyse(env, body)).status, 400);
     assert.equal(env.calls.length, 0);
   }
-  assert.equal((await analyse(fakeEnv(), { text: 'Hi', image: `${IMAGE}${'A'.repeat(900_000)}` })).status, 413);
+  assert.equal(
+    (await analyse(fakeEnv(), { text: 'Hi', image: `${IMAGE}${'A'.repeat(900_000)}` })).status,
+    413,
+  );
 });
 
 test('the browser preflight and the status check work', async () => {
