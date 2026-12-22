@@ -2,7 +2,7 @@
 // page can explain.
 
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
-const API_URL = LOCAL ? 'http://localhost:8787' : 'https://emotion-analysis-api.SUBDOMAIN.workers.dev';
+const API_URL = LOCAL ? 'http://localhost:8787' : 'https://emotion-analysis-api.roman-tk-dev.workers.dev';
 
 const STATUS_TIMEOUT = 6000;
 const ANALYSIS_TIMEOUT = 40000;
