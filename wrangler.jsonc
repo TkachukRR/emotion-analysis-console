@@ -1,0 +1,32 @@
+{
+  // Kept in the repository root because Cloudflare builds from there.
+  "name": "emotion-analysis-api",
+  "main": "api/src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+
+  // Workers AI is a binding, so there is no API key to store or leak.
+  "ai": { "binding": "AI" },
+
+  "vars": { "ALLOWED_ORIGIN": "https://tkachukrr.github.io" },
+
+  // Per visitor: 5 messages a minute from one IP address.
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  // Whole site: a daily cap, counted in one place (see api/src/daily-quota.js).
+  "durable_objects": { "bindings": [{ "name": "DAILY_QUOTA", "class_name": "DailyQuota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyQuota"] }],
+
+  // Cloudflare builds a preview of every other branch, with counters of its own.
+  "previews": {
+    "ai": { "binding": "AI" },
+    "vars": { "ALLOWED_ORIGIN": "https://tkachukrr.github.io" },
+    "ratelimits": [
+      { "name": "VISITOR_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+    ],
+    "durable_objects": { "bindings": [{ "name": "DAILY_QUOTA", "class_name": "DailyQuota" }] }
+  }
+}

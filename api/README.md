@@ -30,3 +30,5 @@ npm test         # no packages to install
 npm run dev      # http://localhost:8787, calls the real models: needs a Cloudflare login
 npm run deploy
 ```
+
+The Worker's settings are in `wrangler.jsonc` in the repository root. Cloudflare is connected to the repository and deploys every push to `main`.
