@@ -66,6 +66,14 @@ test('a recording with a picture gets scores for all three sources and a reply',
   assert.ok(scored.some(({ images, audio, state }) => !images && !audio && state === 'Patient: Hi\nPatient: I am tired'));
 });
 
+test('the chosen language goes to speech recognition and to the reply', async () => {
+  const env = fakeEnv();
+  await analyse(env, { audio: AUDIO, language: 'uk' });
+  const input = (name) => env.calls.find(({ model }) => model.includes(name)).input;
+  assert.equal(input('whisper').language, 'uk');
+  assert.match(input('gemma').messages[0].content, /only in Ukrainian/);
+});
+
 test('a fuller answer takes more of the daily budget', async () => {
   const env = fakeEnv();
   await analyse(env, { text: 'Hi' });
@@ -128,7 +136,7 @@ test('a model failure is a 503 without details', async () => {
 });
 
 test('bad input is refused before any model runs', async () => {
-  const bodies = ['{', 'null', {}, { text: 5 }, { text: '  ' }, { audio: 'https://example.com/a.wav' }, { text: 'Hi', image: 'data:image/svg+xml,x' }];
+  const bodies = ['{', 'null', {}, { text: 5 }, { text: '  ' }, { text: 'Hi', language: 'ru' }, { text: 'Hi', language: 'toString' }, { audio: 'https://example.com/a.wav' }, { text: 'Hi', image: 'data:image/svg+xml,x' }];
   for (const body of bodies) {
     const env = fakeEnv();
     assert.equal((await analyse(env, body)).status, 400);

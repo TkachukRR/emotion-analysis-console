@@ -6,6 +6,9 @@ const MAX_IMAGE = 400_000;
 const MAX_WORDS = 500;
 const MAX_HISTORY = 8;
 
+/** The languages of the page, by the code the speech model takes. */
+export const LANGUAGES = { en: 'English', pl: 'Polish', uk: 'Ukrainian' };
+
 export class BadRequest extends Error {}
 
 function media(value, prefix, limit) {
@@ -21,7 +24,13 @@ function words(value) {
   return value.trim().slice(0, MAX_WORDS);
 }
 
-/** Turns the request body into { image, audio, text, history }, or throws BadRequest. */
+function language(value) {
+  if (value == null) return null;
+  if (!Object.hasOwn(LANGUAGES, value)) throw new BadRequest('Unknown language');
+  return value;
+}
+
+/** Turns the request body into { image, audio, text, language, history }, or throws BadRequest. */
 export function parseTurn(body) {
   let data;
   try {
@@ -35,6 +44,7 @@ export function parseTurn(body) {
     image: media(data.image, 'data:image/jpeg;base64,', MAX_IMAGE),
     audio: media(data.audio, 'data:audio/wav;base64,', MAX_AUDIO),
     text: words(data.text),
+    language: language(data.language),
     history: (Array.isArray(data.history) ? data.history : []).slice(-MAX_HISTORY).map((line) => ({
       role: line?.role === 'assistant' ? 'assistant' : 'user',
       words: words(line?.words),
