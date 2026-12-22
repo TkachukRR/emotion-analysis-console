@@ -21,7 +21,10 @@ function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', fa
         if (model.includes('whisper')) return { text: speech };
         if (model.includes('gemma')) return { choices: [{ message: { content: ' That sounds hard. ' } }] };
         const answers = Object.fromEntries(
-          Object.keys(input.questions).map((id) => [id, { type: 'noul', noul: id === 'face' ? face : 0.256 }]),
+          Object.entries(input.questions).map(([id, { instructions }]) => [
+            id,
+            { type: 'noul', noul: instructions.includes('face clearly visible') ? face : 0.256 },
+          ]),
         );
         return { answers };
       },
@@ -52,10 +55,13 @@ test('a recording with a picture gets scores for all three sources and a reply',
   for (const source of ['facial', 'voice', 'text']) assert.deepEqual(result[source], Array(8).fill(26));
   assert.deepEqual(result.therapist, Array(5).fill(26));
 
-  const [speech, scores] = env.calls;
-  assert.equal(speech.input.audio, 'BBBB');
-  assert.equal(scores.input.state, 'Patient: Hi\nPatient: I am tired');
-  assert.ok(Object.keys(scores.input.questions).length <= 64);
+  assert.equal(env.calls[0].input.audio, 'BBBB');
+  const scored = env.calls.filter(({ model }) => model.includes('clef')).map(({ input }) => input);
+  assert.equal(scored.length, 3);
+  // No source may see another one's input.
+  assert.ok(scored.some(({ images, audio, state }) => images && !audio && !state.includes('tired')));
+  assert.ok(scored.some(({ images, audio, state }) => audio && !images && !state.includes('tired')));
+  assert.ok(scored.some(({ images, audio, state }) => !images && !audio && state === 'Patient: Hi\nPatient: I am tired'));
 });
 
 test('text alone skips speech recognition and leaves face and voice empty', async () => {
