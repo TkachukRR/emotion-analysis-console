@@ -7,17 +7,19 @@ const REPLY_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 // The order is the order of the bars on the page.
 const EMOTIONS = ['happy', 'sad', 'surprised', 'angry', 'disgusted', 'fearful', 'emotionally neutral'];
 
+// Each source is scored in a request of its own. In one shared request the
+// model let them leak: an angry face made a plain "Hello" score as angry text.
 const SOURCES = {
   facial: {
-    basis: 'Judge only the facial expression in the image, not the words or the voice.',
+    basis: 'Judge the facial expression.',
     attention: 'Is the person looking at the camera, attentive?',
   },
   voice: {
-    basis: 'Judge only how the voice in the recording sounds (tone, pitch, pace, loudness), not what is said.',
+    basis: 'Judge how the voice sounds (tone, pitch, pace, loudness), not what is said.',
     attention: 'Does the speaker sound attentive and engaged?',
   },
   text: {
-    basis: 'Judge only the meaning of the last patient line in the conversation.',
+    basis: "Judge the meaning of the patient's last line.",
     attention: 'Is the patient focused on the conversation?',
   },
 };
@@ -30,8 +32,7 @@ const THERAPIST = [
   'worried and tense',
 ];
 
-const FACE = 'face';
-const FACE_THRESHOLD = 0.5;
+const FACE_THRESHOLD = 50; // percent
 
 const INSTRUCTIONS = `You are HelenAI, the supportive conversation partner in a public demo of an emotion analysis console.
 Answer the patient's last line in one or two short sentences, in the patient's language, warmly and plainly, usually with one open question.
@@ -43,42 +44,27 @@ export class NoSpeech extends Error {}
 
 const yesNo = (instructions) => ({ type: 'noul', instructions });
 
-/** The yes/no questions for the sources this turn has. */
-export function buildQuestions({ image, audio }) {
-  const questions = {};
-  const sources = ['text', ...(audio ? ['voice'] : []), ...(image ? ['facial'] : [])];
-  for (const source of sources) {
-    const { basis, attention } = SOURCES[source];
-    EMOTIONS.forEach((emotion, i) => {
-      questions[`${source}.${i}`] = yesNo(`${basis} Is the person ${emotion}?`);
-    });
-    questions[`${source}.${EMOTIONS.length}`] = yesNo(`${basis} ${attention}`);
-  }
-  THERAPIST.forEach((manner, i) => {
-    questions[`therapist.${i}`] = yesNo(`Would a good therapist's next reply to this patient be ${manner}?`);
-  });
-  if (image) questions[FACE] = yesNo('Is a human face clearly visible in the image?');
-  return questions;
+function emotionQuestions({ basis, attention }) {
+  const questions = EMOTIONS.map((emotion) => `${basis} Is the person ${emotion}?`);
+  return [...questions, `${basis} ${attention}`];
 }
 
-/** Whole percents in page order; null for a source that was not there to judge. */
-export function readScores(answers) {
-  const percents = (source, count) => {
-    if (!(`${source}.0` in answers)) return null;
-    return Array.from({ length: count }, (_, i) => {
-      const probability = answers[`${source}.${i}`]?.noul;
-      if (!Number.isFinite(probability)) throw new Error(`No score for ${source}.${i}`);
-      return Math.round(probability * 100);
-    });
-  };
-  const count = EMOTIONS.length + 1;
-  const faceVisible = answers[FACE]?.noul >= FACE_THRESHOLD;
-  return {
-    facial: faceVisible ? percents('facial', count) : null,
-    voice: percents('voice', count),
-    text: percents('text', count),
-    therapist: percents('therapist', THERAPIST.length),
-  };
+const therapistQuestions = THERAPIST.map(
+  (manner) => `Would a good therapist's next reply to this patient be ${manner}?`,
+);
+
+/** Asks yes/no questions and returns the probabilities as whole percents, in the same order. */
+async function ask(ai, input, questions) {
+  const { answers } = await ai.run(SCORE_MODEL, {
+    model: 'clef-omni',
+    ...input,
+    questions: Object.fromEntries(questions.map((question, i) => [`q${i}`, yesNo(question)])),
+  });
+  return questions.map((_, i) => {
+    const probability = answers[`q${i}`]?.noul;
+    if (!Number.isFinite(probability)) throw new Error(`No score for question ${i}`);
+    return Math.round(probability * 100);
+  });
 }
 
 async function transcribe(ai, audio) {
@@ -91,19 +77,25 @@ async function transcribe(ai, audio) {
   return words;
 }
 
-async function score(ai, { image, audio, history }, words) {
-  const conversation = [
-    ...history.map((line) => `${line.role === 'user' ? 'Patient' : 'Therapist'}: ${line.words}`),
-    `Patient: ${words}`,
-  ].join('\n');
-  const { answers } = await ai.run(SCORE_MODEL, {
-    model: 'clef-omni',
-    state: conversation,
-    questions: buildQuestions({ image, audio }),
-    ...(image && { images: [image] }),
-    ...(audio && { audio: [audio] }),
-  });
-  return readScores(answers);
+/** Null when no face is visible. */
+async function scoreFace(ai, image) {
+  const input = { state: 'A camera picture of a person.', images: [image] };
+  const [face, ...scores] = await ask(ai, input, [
+    'Is a human face clearly visible in the image?',
+    ...emotionQuestions(SOURCES.facial),
+  ]);
+  return face >= FACE_THRESHOLD ? scores : null;
+}
+
+const scoreVoice = (ai, audio) =>
+  ask(ai, { state: 'A recording of a person speaking.', audio: [audio] }, emotionQuestions(SOURCES.voice));
+
+async function scoreConversation(ai, history, words) {
+  const lines = history.map((line) => `${line.role === 'user' ? 'Patient' : 'Therapist'}: ${line.words}`);
+  const state = [...lines, `Patient: ${words}`].join('\n');
+  const emotions = emotionQuestions(SOURCES.text);
+  const scores = await ask(ai, { state }, [...emotions, ...therapistQuestions]);
+  return { text: scores.slice(0, emotions.length), therapist: scores.slice(emotions.length) };
 }
 
 async function reply(ai, { history }, words) {
@@ -124,6 +116,11 @@ async function reply(ai, { history }, words) {
 /** @returns {{ words, reply, facial, voice, text, therapist }} */
 export async function analyse(ai, turn) {
   const words = turn.text || (await transcribe(ai, turn.audio));
-  const [scores, answer] = await Promise.all([score(ai, turn, words), reply(ai, turn, words)]);
-  return { words, reply: answer, ...scores };
+  const [facial, voice, conversation, answer] = await Promise.all([
+    turn.image && scoreFace(ai, turn.image),
+    turn.audio && scoreVoice(ai, turn.audio),
+    scoreConversation(ai, turn.history, words),
+    reply(ai, turn, words),
+  ]);
+  return { words, reply: answer, facial, voice, ...conversation };
 }
