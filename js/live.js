@@ -5,6 +5,7 @@
 
 import { countDown } from './countdown.js';
 import { watchFace } from './face.js';
+import { browserLanguages, interfaceLanguage, setText, translate } from './i18n.js';
 import { listen } from './listener.js';
 import { cameraVideo, mediaOn, microphoneStream, takePicture, turnOffMedia } from './media.js';
 import { addLine, clearPanels, showPanels } from './panels.js';
@@ -38,14 +39,22 @@ let conversation = 0; // answers that arrive after the visitor left are dropped
 let history = [];
 let scores = {}; // the latest of each source
 let faceInBrowser = true;
+let spoken = null; // the language of the last phrase that was recognised for sure
 let waiting = [];
 let analysing = false;
 let stopSession = null;
 let handlers = {};
 
 const showIdle = () => {
-  status.textContent = microphoneStream() ? LISTENING : '';
+  setText(status, microphoneStream() ? LISTENING : '');
 };
+
+/**
+ * Before the first sure phrase: Polish or Ukrainian if the interface or the
+ * browser knows it. English is everyone's default and says nothing.
+ */
+const likelyLanguage = () =>
+  spoken ?? [interfaceLanguage(), ...browserLanguages()].find((code) => code !== 'en') ?? null;
 
 function setWriting(enabled) {
   sendButton.disabled = !enabled;
@@ -54,15 +63,16 @@ function setWriting(enabled) {
 
 /** @returns {Promise<boolean>} false when the service is unavailable and the conversation is over */
 async function send(turn, current) {
-  status.textContent = 'Analysing your answer…';
+  setText(status, 'Analysing your answer…');
   try {
     const { audio, ...rest } = turn;
-    const result = await analyse({ ...rest, audio: await audio, history });
+    const result = await analyse({ ...rest, audio: await audio, language: likelyLanguage(), history });
     if (current !== conversation) return false;
-    addLine({ speaker: 'You', words: result.words });
-    addLine({ speaker: 'HelenAI', words: result.reply });
+    addLine({ speaker: 'You', words: result.words, live: true });
+    addLine({ speaker: 'HelenAI', words: result.reply, live: true });
     scores = { ...result, facial: faceInBrowser ? scores.facial : result.facial };
     showPanels(scores);
+    if (result.languageSure) spoken = result.language;
     history = [
       ...history,
       { role: 'user', words: result.words },
@@ -78,7 +88,7 @@ async function send(turn, current) {
       return false;
     }
     if (error.code === 'too-many-requests') waiting = [];
-    status.textContent = message;
+    setText(status, message);
   }
   if (turn.text) setWriting(true);
   return true;
@@ -126,7 +136,7 @@ function hearPhrases(microphone) {
         if (!analysing) showIdle();
         return;
       }
-      if (!analysing) status.textContent = 'Hearing you…';
+      if (!analysing) setText(status, 'Hearing you…');
       picture = null;
       pictureTimer = setTimeout(() => (picture = pictureForAi()), PICTURE_DELAY);
     },
@@ -137,7 +147,7 @@ function hearPhrases(microphone) {
   });
   listening.catch((error) => {
     console.warn('Listening failed:', error);
-    status.textContent = 'The microphone could not be read. You can write your answers.';
+    setText(status, 'The microphone could not be read. You can write your answers.');
   });
   return () => {
     clearTimeout(pictureTimer);
@@ -153,9 +163,9 @@ function startSession() {
   timeBox.hidden = false;
   const stopCountdown = countDown(SESSION_MINUTES, {
     onTick(time, lastMinute) {
-      timeLeft.textContent = time;
+      setText(timeLeft, 'Live session: {time} left', { time });
       const warning = lastMinute ? '1 minute left, then the demo starts.' : '';
-      if (timeWarning.textContent !== warning) timeWarning.textContent = warning;
+      setText(timeWarning, warning);
     },
     onEnd: () => handlers.onTimeUp(),
   });
@@ -165,7 +175,7 @@ function startSession() {
     stopFace();
     stopCountdown();
     timeBox.hidden = true;
-    timeWarning.textContent = '';
+    setText(timeWarning, '');
   };
 }
 
@@ -176,20 +186,21 @@ function followMedia() {
   stopSession = mediaOn() ? startSession() : null;
   if (stopSession) return;
   waiting = waiting.filter((turn) => turn.text);
-  if (!analysing) status.textContent = '';
+  if (!analysing) setText(status, '');
 }
 
 export function startLive() {
   // Turned on for the demo, where nothing is sent. Sending needs its own click.
   turnOffMedia();
   conversation += 1;
-  history = [{ role: 'assistant', words: GREETING }];
+  spoken = null;
+  history = [{ role: 'assistant', words: translate(GREETING) }];
   scores = {};
   waiting = [];
   analysing = false;
   clearPanels();
   addLine({ speaker: 'HelenAI', words: GREETING });
-  status.textContent = '';
+  setText(status, '');
   setWriting(true);
   form.hidden = false;
 }

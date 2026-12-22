@@ -1,6 +1,8 @@
 // Live camera preview and microphone waveform. Both start only after a click,
 // so the browser's permission prompt never appears without an explanation.
 
+import { setText } from './i18n.js';
+
 const video = document.getElementById('videoElement');
 const canvas = document.getElementById('visualizer');
 const startBox = document.getElementById('mediaStart');
@@ -25,8 +27,7 @@ async function startCamera() {
     return true;
   } catch (err) {
     console.warn('Camera unavailable:', err);
-    videoStatus.textContent =
-      'Camera unavailable. Allow camera access or connect a camera, then try again.';
+    setText(videoStatus, 'Camera unavailable. Allow camera access or connect a camera, then try again.');
     return false;
   }
 }
@@ -48,8 +49,7 @@ async function startMicrophone() {
   } catch (err) {
     console.warn('Microphone unavailable:', err);
     audioHint.hidden = true;
-    audioStatus.textContent =
-      'Microphone unavailable. Allow microphone access or connect a microphone, then try again.';
+    setText(audioStatus, 'Microphone unavailable. Allow microphone access or connect a microphone, then try again.');
     return false;
   }
 }

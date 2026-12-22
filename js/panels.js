@@ -2,6 +2,7 @@
 // the score panels and the state corner of the chart.
 
 import { drawCorrelation } from './correlation.js';
+import { setText } from './i18n.js';
 
 const EMOTIONS = 8;
 
@@ -48,13 +49,21 @@ export function clearPanels() {
   showPanels({ facial: null, voice: null, text: null, therapist: null });
 }
 
-export function addLine({ speaker, words }) {
+/** @param line `live` marks words that were really said: they are never translated */
+export function addLine({ speaker, words, live = false }) {
   const phrase = document.createElement('li');
   phrase.className = 'phrase';
   const name = document.createElement('strong');
   name.className = 'speaker';
-  name.textContent = `${speaker}:`;
-  phrase.append(name, ` ${words}`);
+  setText(name, `${speaker}:`);
+  const said = document.createElement('span');
+  if (live) {
+    said.translate = false;
+    said.textContent = words;
+  } else {
+    setText(said, words);
+  }
+  phrase.append(name, ' ', said);
   chat.append(phrase);
   chat.scrollTop = chat.scrollHeight;
 }
