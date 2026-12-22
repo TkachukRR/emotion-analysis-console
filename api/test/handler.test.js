@@ -73,6 +73,7 @@ test('the spoken language is recognised and answered in', async () => {
   const env = fakeEnv({ guess: { language: 'uk', language_probability: 0.6 } });
   const result = await (await analyse(env, { audio: AUDIO })).json();
   assert.equal(result.language, 'uk');
+  assert.equal(result.languageSure, false);
   assert.deepEqual(heardLanguages(env), [undefined]);
   const { messages } = env.calls.find(({ model }) => model.includes('gemma')).input;
   assert.match(messages[0].content, /only in Ukrainian/);
@@ -92,6 +93,7 @@ test('a doubtful guess does not switch the language, a sure one does', async () 
     const env = fakeEnv({ guess: { language, language_probability } });
     const result = await (await analyse(env, { audio: AUDIO, language: previous })).json();
     assert.equal(result.language, expected);
+    assert.equal(result.languageSure, !again);
     assert.deepEqual(heardLanguages(env), again ? [undefined, expected] : [undefined]);
   }
 });

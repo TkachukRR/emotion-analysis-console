@@ -5,7 +5,7 @@
 
 import { countDown } from './countdown.js';
 import { watchFace } from './face.js';
-import { interfaceLanguage, setText, translate } from './i18n.js';
+import { browserLanguages, interfaceLanguage, setText, translate } from './i18n.js';
 import { listen } from './listener.js';
 import { cameraVideo, mediaOn, microphoneStream, takePicture, turnOffMedia } from './media.js';
 import { addLine, clearPanels, showPanels } from './panels.js';
@@ -39,7 +39,7 @@ let conversation = 0; // answers that arrive after the visitor left are dropped
 let history = [];
 let scores = {}; // the latest of each source
 let faceInBrowser = true;
-let spoken = null; // the language of the last phrase
+let spoken = null; // the language of the last phrase that was recognised for sure
 let waiting = [];
 let analysing = false;
 let stopSession = null;
@@ -49,8 +49,12 @@ const showIdle = () => {
   setText(status, microphoneStream() ? LISTENING : '');
 };
 
-/** English is only the interface's default, so it says nothing about the speaker. */
-const likelyLanguage = () => spoken ?? (interfaceLanguage() === 'en' ? null : interfaceLanguage());
+/**
+ * Before the first sure phrase: Polish or Ukrainian if the interface or the
+ * browser knows it. English is everyone's default and says nothing.
+ */
+const likelyLanguage = () =>
+  spoken ?? [interfaceLanguage(), ...browserLanguages()].find((code) => code !== 'en') ?? null;
 
 function setWriting(enabled) {
   sendButton.disabled = !enabled;
@@ -68,7 +72,7 @@ async function send(turn, current) {
     addLine({ speaker: 'HelenAI', words: result.reply, live: true });
     scores = { ...result, facial: faceInBrowser ? scores.facial : result.facial };
     showPanels(scores);
-    spoken = result.language ?? spoken;
+    if (result.languageSure) spoken = result.language;
     history = [
       ...history,
       { role: 'user', words: result.words },

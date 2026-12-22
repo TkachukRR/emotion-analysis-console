@@ -15,6 +15,10 @@ const texts = new WeakMap(); // text node or labelled element → { source, valu
 
 export const interfaceLanguage = () => language;
 
+/** The browser's languages that the page has, most wanted first. */
+export const browserLanguages = () =>
+  navigator.languages.map((tag) => tag.split('-')[0]).filter((code) => Object.hasOwn(DICTIONARIES, code));
+
 /** Fills {name} places after translating. */
 export function translate(source, values = {}) {
   const text = DICTIONARIES[language][source] ?? source;
@@ -64,8 +68,7 @@ function firstLanguage() {
   } catch {
     // Storage is blocked; the choice lasts until the page is closed.
   }
-  const wanted = [saved, ...navigator.languages.map((tag) => tag.split('-')[0])];
-  return wanted.find((code) => code && Object.hasOwn(DICTIONARIES, code)) ?? 'en';
+  return Object.hasOwn(DICTIONARIES, saved ?? '') ? saved : (browserLanguages()[0] ?? 'en');
 }
 
 export function setUpLanguages() {
