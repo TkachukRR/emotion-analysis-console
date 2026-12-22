@@ -1,5 +1,7 @@
 // Checks what the browser sent. Nothing here calls a model.
 
+import { LANGUAGES } from './language.js';
+
 export const MAX_BODY = 900_000; // characters: 10 s of 16 kHz WAV and one small JPEG, in base64
 const MAX_AUDIO = 480_000;
 const MAX_IMAGE = 400_000;
@@ -21,7 +23,13 @@ function words(value) {
   return value.trim().slice(0, MAX_WORDS);
 }
 
-/** Turns the request body into { image, audio, text, history }, or throws BadRequest. */
+function language(value) {
+  if (value == null) return null;
+  if (!Object.hasOwn(LANGUAGES, value)) throw new BadRequest('Unknown language');
+  return value;
+}
+
+/** Turns the request body into { image, audio, text, language, history }, or throws BadRequest. */
 export function parseTurn(body) {
   let data;
   try {
@@ -35,6 +43,7 @@ export function parseTurn(body) {
     image: media(data.image, 'data:image/jpeg;base64,', MAX_IMAGE),
     audio: media(data.audio, 'data:audio/wav;base64,', MAX_AUDIO),
     text: words(data.text),
+    language: language(data.language),
     history: (Array.isArray(data.history) ? data.history : []).slice(-MAX_HISTORY).map((line) => ({
       role: line?.role === 'assistant' ? 'assistant' : 'user',
       words: words(line?.words),

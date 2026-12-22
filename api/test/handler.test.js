@@ -7,7 +7,7 @@ const IMAGE = 'data:image/jpeg;base64,AAAA';
 const AUDIO = 'data:audio/wav;base64,BBBB';
 
 /** Stands in for Cloudflare's bindings and records what the models were asked. */
-function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', face = 0.9, fail = false } = {}) {
+function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', face = 0.9, fail = false, guess = { language: 'en', language_probability: 0.9 } } = {}) {
   const calls = [];
   const spent = [];
   return {
@@ -20,7 +20,7 @@ function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', fa
       run: async (model, input) => {
         calls.push({ model, input });
         if (fail) throw new Error('out of neurons');
-        if (model.includes('whisper')) return { text: speech };
+        if (model.includes('whisper')) return { text: speech, transcription_info: guess };
         if (model.includes('gemma')) return { choices: [{ message: { content: ' That sounds hard. ' } }] };
         const answers = Object.fromEntries(
           Object.entries(input.questions).map(([id, { instructions }]) => [
@@ -64,6 +64,36 @@ test('a recording with a picture gets scores for all three sources and a reply',
   assert.ok(scored.some(({ images, audio, state }) => images && !audio && !state.includes('tired')));
   assert.ok(scored.some(({ images, audio, state }) => audio && !images && !state.includes('tired')));
   assert.ok(scored.some(({ images, audio, state }) => !images && !audio && state === 'Patient: Hi\nPatient: I am tired'));
+});
+
+const heardLanguages = (env) =>
+  env.calls.filter(({ model }) => model.includes('whisper')).map(({ input }) => input.language);
+
+test('the spoken language is recognised and answered in', async () => {
+  const env = fakeEnv({ guess: { language: 'uk', language_probability: 0.6 } });
+  const result = await (await analyse(env, { audio: AUDIO })).json();
+  assert.equal(result.language, 'uk');
+  assert.deepEqual(heardLanguages(env), [undefined]);
+  const { messages } = env.calls.find(({ model }) => model.includes('gemma')).input;
+  assert.match(messages[0].content, /only in Ukrainian/);
+});
+
+test('a doubtful guess does not switch the language, a sure one does', async () => {
+  const cases = [
+    // guess, probability, so far, expected, asked again
+    ['ru', 0.9, null, 'uk', true],
+    ['ru', 0.99, 'uk', 'uk', true],
+    ['pl', 0.5, 'uk', 'uk', true],
+    ['pl', 0.95, 'uk', 'pl', false],
+    ['en', 0.95, 'uk', 'en', false],
+    ['ja', 0.4, null, 'en', true],
+  ];
+  for (const [language, language_probability, previous, expected, again] of cases) {
+    const env = fakeEnv({ guess: { language, language_probability } });
+    const result = await (await analyse(env, { audio: AUDIO, language: previous })).json();
+    assert.equal(result.language, expected);
+    assert.deepEqual(heardLanguages(env), again ? [undefined, expected] : [undefined]);
+  }
 });
 
 test('a fuller answer takes more of the daily budget', async () => {
@@ -128,7 +158,7 @@ test('a model failure is a 503 without details', async () => {
 });
 
 test('bad input is refused before any model runs', async () => {
-  const bodies = ['{', 'null', {}, { text: 5 }, { text: '  ' }, { audio: 'https://example.com/a.wav' }, { text: 'Hi', image: 'data:image/svg+xml,x' }];
+  const bodies = ['{', 'null', {}, { text: 5 }, { text: '  ' }, { text: 'Hi', language: 'ru' }, { text: 'Hi', language: 'toString' }, { audio: 'https://example.com/a.wav' }, { text: 'Hi', image: 'data:image/svg+xml,x' }];
   for (const body of bodies) {
     const env = fakeEnv();
     assert.equal((await analyse(env, body)).status, 400);
