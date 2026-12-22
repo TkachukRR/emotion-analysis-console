@@ -1,8 +1,10 @@
 :root {
   --color-page: #e4e5ec;
   --color-panel: #fff;
+  --color-soft: #f0f1f5;
   --color-ink: #000;
   --color-text: #3c3e4c;
+  --color-on-dark: #fff;
   --color-track: #d9dae1;
   --color-bar: #3c3e4b;
   --color-accent: #00c108;
@@ -141,12 +143,12 @@ ul {
     cursor: pointer;
 
     &:hover {
-      background: #f0f1f5;
+      background: var(--color-soft);
     }
 
     &[aria-pressed='true'] {
       background: var(--color-text);
-      color: #fff;
+      color: var(--color-on-dark);
     }
 
     &:focus-visible {
@@ -170,7 +172,7 @@ ul {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--color-text);
-  color: #fff;
+  color: var(--color-on-dark);
   font-weight: 500;
 }
 
@@ -226,7 +228,7 @@ ul {
   border: 0;
   border-radius: 8px;
   background: var(--color-accent-text);
-  color: #fff;
+  color: var(--color-on-dark);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -252,7 +254,7 @@ ul {
   color: var(--color-text);
 
   &:hover {
-    background: #f0f1f5;
+    background: var(--color-soft);
   }
 }
 
@@ -318,7 +320,7 @@ ul {
   flex: 1;
   overflow: hidden;
   border-radius: 6px;
-  background: #f0f1f5;
+  background: var(--color-soft);
 }
 
 .video .stream {
@@ -358,7 +360,7 @@ ul {
   inset: auto 12px 12px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-panel);
   font-size: 14px;
 }
 
@@ -521,7 +523,7 @@ ul {
   gap: 6px;
   padding: 10px;
   border-radius: 6px;
-  background: #f0f1f5;
+  background: var(--color-soft);
   color: var(--color-ink);
   font-size: 12px;
 
@@ -529,7 +531,7 @@ ul {
     text-align: center;
   }
 
-  .midle {
+  .middle {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--diagonal) minmax(0, 1fr);
     align-items: center;
