@@ -16,7 +16,17 @@ module.exports = {
       args: ['--no-sandbox'],
     },
   },
-  // Headless Chrome has no camera or microphone, so the page shows its
-  // "unavailable" messages; they are part of the audit.
-  urls: [`${base}/`],
+  // Headless Chrome has no camera or microphone, so after the click the page
+  // shows its "unavailable" messages; they are part of the audit.
+  urls: [
+    `${base}/`,
+    {
+      url: `${base}/?state=no-devices`,
+      actions: [
+        'click element #mediaOn',
+        'wait for element #videoStatus:not(:empty) to be visible',
+        'wait for element #audioStatus:not(:empty) to be visible',
+      ],
+    },
+  ],
 };
