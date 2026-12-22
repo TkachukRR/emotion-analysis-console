@@ -42,8 +42,9 @@
               <div class="stream">
               <video id="videoElement" autoplay playsinline muted aria-label="Live camera preview" hidden></video>
               <div class="media-start" id="mediaStart">
-                <button class="button" id="mediaOn" type="button">Turn on camera and microphone</button>
-                <p>The picture and sound stay in your browser until you send an answer to the AI yourself.</p>
+                <button class="button" id="mediaOn" type="button"><span class="note-live">Start live session</span><span class="note-demo">Turn on camera and microphone</span></button>
+                <p class="note-demo">The picture and sound stay in your browser.</p>
+                <p class="note-live">Live session: up to 10 minutes. The camera and microphone turn on, and each phrase goes to the AI after you pause.</p>
               </div>
               <p class="media-status" id="videoStatus" role="status"></p>
               <button class="button button--small" id="mediaOff" type="button" hidden>Turn off</button>
@@ -73,14 +74,14 @@
                 <li class="phrase"><strong class="speaker">Malcolm:</strong> A little scary, but lighter. I think I can do it tomorrow morning.</li>
               </ul>
               <form class="answer" id="answerForm" hidden>
+                <p class="live-time" id="liveTime" hidden>Live session: <span id="liveTimeLeft"></span> left <strong id="liveTimeWarning" role="status"></strong></p>
                 <label for="answerText">Your answer</label>
                 <div class="answer-row">
                   <input id="answerText" type="text" maxlength="500" autocomplete="off" aria-describedby="answerNotice">
                   <button class="button" id="answerSend" type="submit">Send</button>
-                  <button class="button" id="answerRecord" type="button" hidden>Record</button>
                 </div>
                 <p class="answer-status" id="answerStatus" role="status"></p>
-                <p class="answer-notice" id="answerNotice">This analyses your emotions. “Send” and “Record” pass your words, up to 10 seconds of voice and one camera picture (if they are on) to Cloudflare Workers AI. This site stores none of it. The scores are guesses, and this is a demo, not therapy: leave out anything private.</p>
+                <p class="answer-notice" id="answerNotice">This analyses your emotions. During a live session every phrase you say, with one camera picture, goes to Cloudflare Workers AI; silence does not. “Send” passes your written words, and a picture if the camera is on. This site stores none of it. The scores are guesses, and this is a demo, not therapy: leave out anything private.</p>
               </form>
           </section>
 

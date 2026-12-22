@@ -11,12 +11,12 @@
 
   "vars": { "ALLOWED_ORIGIN": "https://tkachukrr.github.io" },
 
-  // Per visitor: 5 messages a minute from one IP address.
+  // Per visitor: 15 answers a minute from one IP address.
   "ratelimits": [
-    { "name": "VISITOR_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+    { "name": "VISITOR_LIMIT", "namespace_id": "1001", "simple": { "limit": 15, "period": 60 } }
   ],
 
-  // Whole site: a daily cap, counted in one place (see api/src/daily-quota.js).
+  // Whole site: a daily budget, counted in one place (see api/src/budget.js).
   "durable_objects": { "bindings": [{ "name": "DAILY_QUOTA", "class_name": "DailyQuota" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyQuota"] }],
 
@@ -25,7 +25,7 @@
     "ai": { "binding": "AI" },
     "vars": { "ALLOWED_ORIGIN": "https://tkachukrr.github.io" },
     "ratelimits": [
-      { "name": "VISITOR_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+      { "name": "VISITOR_LIMIT", "namespace_id": "1002", "simple": { "limit": 15, "period": 60 } }
     ],
     "durable_objects": { "bindings": [{ "name": "DAILY_QUOTA", "class_name": "DailyQuota" }] }
   }

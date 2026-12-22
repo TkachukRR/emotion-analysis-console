@@ -9,11 +9,13 @@ const AUDIO = 'data:audio/wav;base64,BBBB';
 /** Stands in for Cloudflare's bindings and records what the models were asked. */
 function fakeEnv({ room = true, visitorAllowed = true, speech = 'I am tired', face = 0.9, fail = false } = {}) {
   const calls = [];
+  const spent = [];
   return {
     calls,
+    spent,
     ALLOWED_ORIGIN: ORIGIN,
     VISITOR_LIMIT: { limit: async () => ({ success: visitorAllowed }) },
-    DAILY_QUOTA: { idFromName: (name) => name, get: () => ({ hasRoom: async () => room, take: async () => room }) },
+    DAILY_QUOTA: { idFromName: (name) => name, get: () => ({ hasRoom: async () => room, take: async (cost) => room && Boolean(spent.push(cost)) }) },
     AI: {
       run: async (model, input) => {
         calls.push({ model, input });
@@ -62,6 +64,14 @@ test('a recording with a picture gets scores for all three sources and a reply',
   assert.ok(scored.some(({ images, audio, state }) => images && !audio && !state.includes('tired')));
   assert.ok(scored.some(({ images, audio, state }) => audio && !images && !state.includes('tired')));
   assert.ok(scored.some(({ images, audio, state }) => !images && !audio && state === 'Patient: Hi\nPatient: I am tired'));
+});
+
+test('a fuller answer takes more of the daily budget', async () => {
+  const env = fakeEnv();
+  await analyse(env, { text: 'Hi' });
+  await analyse(env, { audio: AUDIO });
+  await analyse(env, { audio: AUDIO, image: IMAGE });
+  assert.deepEqual(env.spent, [20, 40, 55]);
 });
 
 test('text alone skips speech recognition and leaves face and voice empty', async () => {

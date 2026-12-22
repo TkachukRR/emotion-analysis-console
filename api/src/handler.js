@@ -1,4 +1,5 @@
 import { analyse, NoSpeech } from './analysis.js';
+import { costOf } from './budget.js';
 import { BadRequest, MAX_BODY, parseTurn } from './request.js';
 
 const json = (status, body, headers) => Response.json(body, { status, headers });
@@ -27,7 +28,7 @@ async function analyseTurn(request, env, cors) {
     throw error;
   }
 
-  if (!(await quota(env).take())) return failure(503, 'daily-limit', cors);
+  if (!(await quota(env).take(costOf(turn)))) return failure(503, 'daily-limit', cors);
 
   try {
     return json(200, await analyse(env.AI, turn), cors);

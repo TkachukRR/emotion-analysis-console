@@ -14,6 +14,7 @@ let streams = [];
 let microphone = null;
 let audioContext = null;
 let frame = 0;
+let attempt = 0;
 
 async function startCamera() {
   try {
@@ -32,7 +33,8 @@ async function startCamera() {
 
 async function startMicrophone() {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Automatic gain makes weak noise as loud as a voice, so it would be sent to the AI.
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { autoGainControl: false } });
     streams.push(stream);
     microphone = stream;
     audioContext = new AudioContext();
@@ -82,6 +84,9 @@ const PICTURE_WIDTH = 384;
 /** The microphone's stream while it is on, otherwise null. */
 export const microphoneStream = () => microphone;
 
+/** Whether the camera, the microphone or both are on. */
+export const mediaOn = () => streams.length > 0;
+
 /** One small JPEG of the camera's current picture as a data URL, or null when it is off. */
 export function takePicture() {
   if (video.hidden || !video.videoWidth) return null;
@@ -93,6 +98,7 @@ export function takePicture() {
 }
 
 async function turnOn() {
+  const current = (attempt += 1);
   onButton.disabled = true;
   videoStatus.textContent = '';
   audioStatus.textContent = '';
@@ -100,8 +106,10 @@ async function turnOn() {
 
   const camera = await startCamera();
   const sound = await startMicrophone();
-
   onButton.disabled = false;
+  // The page left this state while the browser was asking for permission.
+  if (current !== attempt) return turnOffMedia();
+
   startBox.hidden = camera;
   offButton.hidden = !camera && !sound;
   // With only one device on, "Turn off" replaces the start button.
@@ -110,7 +118,10 @@ async function turnOn() {
   document.dispatchEvent(new Event('mediachange'));
 }
 
-function turnOff() {
+export function turnOffMedia() {
+  attempt += 1;
+  if (!streams.length) return;
+  const hadFocus = document.activeElement === offButton;
   cancelAnimationFrame(frame);
   for (const stream of streams) stream.getTracks().forEach((track) => track.stop());
   streams = [];
@@ -127,9 +138,9 @@ function turnOff() {
   startBox.hidden = false;
   onButton.hidden = false;
   offButton.hidden = true;
-  onButton.focus();
+  if (hadFocus) onButton.focus();
   document.dispatchEvent(new Event('mediachange'));
 }
 
 onButton.addEventListener('click', turnOn);
-offButton.addEventListener('click', turnOff);
+offButton.addEventListener('click', turnOffMedia);

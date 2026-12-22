@@ -1,51 +1,59 @@
-// The live conversation: the visitor writes or records an answer, the AI
-// scores it and replies.
+// The live conversation. With the microphone on it is hands-free: each phrase
+// goes to the AI after a pause. Written answers work with or without it.
 
-import { microphoneStream, takePicture } from './media.js';
+import { countDown } from './countdown.js';
+import { listen } from './listener.js';
+import { mediaOn, microphoneStream, takePicture, turnOffMedia } from './media.js';
 import { addLine, clearPanels, showPanels } from './panels.js';
-import { MAX_SECONDS, record } from './recorder.js';
 import { analyse } from './service.js';
 
 const GREETING = 'Hi, I’m HelenAI. How are you feeling today?';
+const LISTENING = 'Listening. Speak, then pause for a second.';
 const HISTORY = 8;
+const SESSION_MINUTES = 10;
+const MAX_WAITING = 2; // phrases said while an earlier one is analysed
+const PICTURE_DELAY = 700; // the face while speaking says more than before the first word
 
 // Problems with one answer; the conversation goes on. Anything else means
 // the service itself is unavailable.
 const RETRY_MESSAGES = {
   'too-many-requests': 'Too many answers in a minute. Wait a little and try again.',
-  'no-speech': 'No speech was heard. Try again a little louder, or write your answer.',
+  'no-speech': 'No words were heard. Try again a little louder, or write your answer.',
   'bad-request': 'This answer could not be read. Try again.',
-  'too-large': 'This recording is too long. Try a shorter one.',
+  'too-large': 'This answer is too long. Try a shorter one.',
 };
 
 const form = document.getElementById('answerForm');
 const input = document.getElementById('answerText');
 const sendButton = document.getElementById('answerSend');
-const recordButton = document.getElementById('answerRecord');
 const status = document.getElementById('answerStatus');
+const timeBox = document.getElementById('liveTime');
+const timeLeft = document.getElementById('liveTimeLeft');
+const timeWarning = document.getElementById('liveTimeWarning');
 
+let conversation = 0; // answers that arrive after the visitor left are dropped
 let history = [];
-let recording = null;
-let session = 0; // answers that arrive after the visitor left are dropped
-let reportFailure = () => {};
+let waiting = [];
+let analysing = false;
+let stopSession = null;
+let handlers = {};
 
-function showRecordButton() {
-  recordButton.hidden = !microphoneStream();
+const showIdle = () => {
+  status.textContent = microphoneStream() ? LISTENING : '';
+};
+
+function setWriting(enabled) {
+  sendButton.disabled = !enabled;
+  input.readOnly = !enabled;
 }
 
-function setBusy(busy) {
-  sendButton.disabled = busy;
-  recordButton.disabled = busy;
-  input.readOnly = busy;
-}
-
-async function send(answer) {
-  const current = session;
-  setBusy(true);
+/** @returns {Promise<boolean>} false when the service is unavailable and the conversation is over */
+async function send(turn, current) {
   status.textContent = 'Analysing your answer…';
   try {
-    const result = await analyse({ ...answer, history });
-    if (current !== session) return;
+    const { audio, ...rest } = turn;
+    const result = await analyse({ ...rest, audio: await audio, history });
+    if (current !== conversation) return false;
     addLine({ speaker: 'You', words: result.words });
     addLine({ speaker: 'HelenAI', words: result.reply });
     showPanels(result);
@@ -54,75 +62,126 @@ async function send(answer) {
       { role: 'user', words: result.words },
       { role: 'assistant', words: result.reply },
     ].slice(-HISTORY);
-    input.value = '';
-    status.textContent = '';
+    if (turn.text) input.value = '';
+    showIdle();
   } catch (error) {
-    if (current !== session) return;
+    if (current !== conversation) return false;
     const message = RETRY_MESSAGES[error.code];
-    if (message) status.textContent = message;
-    else reportFailure(error);
-  } finally {
-    if (current === session) setBusy(false);
+    if (!message) {
+      handlers.onFailure(error);
+      return false;
+    }
+    if (error.code === 'too-many-requests') waiting = [];
+    status.textContent = message;
   }
+  if (turn.text) setWriting(true);
+  return true;
 }
 
-async function recordAnswer() {
-  if (recording) return recording.stop();
-  const current = session;
+/** One answer at a time, so each reply knows what was said before it. */
+async function enqueue(turn) {
+  waiting.push(turn);
+  if (analysing) return;
+  analysing = true;
+  const current = conversation;
+  while (waiting.length && (await send(waiting.shift(), current)));
+  if (current === conversation) analysing = false;
+}
+
+function hearPhrases(microphone) {
+  let picture = null;
+  let pictureTimer = 0;
+  const listening = listen(microphone, {
+    onSpeaking(speaking) {
+      clearTimeout(pictureTimer);
+      if (!speaking) {
+        if (!analysing) showIdle();
+        return;
+      }
+      if (!analysing) status.textContent = 'Hearing you…';
+      picture = null;
+      pictureTimer = setTimeout(() => (picture = takePicture()), PICTURE_DELAY);
+    },
+    onPhrase(audio) {
+      const spoken = waiting.filter((turn) => turn.audio);
+      if (spoken.length < MAX_WAITING) enqueue({ audio, image: picture ?? takePicture() });
+    },
+  });
+  listening.catch((error) => {
+    console.warn('Listening failed:', error);
+    status.textContent = 'The microphone could not be read. You can write your answers.';
+  });
+  return () => {
+    clearTimeout(pictureTimer);
+    listening.then((stop) => stop()).catch(() => {});
+  };
+}
+
+function startSession() {
   const microphone = microphoneStream();
-  let audio;
-  let image;
-  try {
-    recording = record(microphone);
-    recordButton.textContent = 'Stop and send';
-    sendButton.disabled = true;
-    status.textContent = `Recording, up to ${MAX_SECONDS} seconds…`;
-    // The face while speaking says more than the face after the last word.
-    const picture = setTimeout(() => (image = takePicture()), 1000);
-    audio = await recording.finished;
-    clearTimeout(picture);
-    image ??= takePicture();
-  } catch (error) {
-    console.warn('Recording failed:', error);
-    if (current === session) status.textContent = 'Recording failed. Try again or write your answer.';
-  } finally {
-    recording = null;
-    recordButton.textContent = 'Record';
-    sendButton.disabled = false;
-  }
-  if (current !== session) return;
-  if (microphoneStream() !== microphone) {
-    status.textContent = 'The microphone was turned off, so nothing was sent.';
-    return;
-  }
-  if (audio) await send({ audio, image });
+  const stopListening = microphone ? hearPhrases(microphone) : () => {};
+  timeBox.hidden = false;
+  const stopCountdown = countDown(SESSION_MINUTES, {
+    onTick(time, lastMinute) {
+      timeLeft.textContent = time;
+      const warning = lastMinute ? '1 minute left, then the demo starts.' : '';
+      if (timeWarning.textContent !== warning) timeWarning.textContent = warning;
+    },
+    onEnd: () => handlers.onTimeUp(),
+  });
+  if (!analysing) showIdle();
+  return () => {
+    stopListening();
+    stopCountdown();
+    timeBox.hidden = true;
+    timeWarning.textContent = '';
+  };
+}
+
+/** Follows the camera and microphone: on means a session, off ends it. */
+function followMedia() {
+  if (form.hidden) return;
+  stopSession?.();
+  stopSession = mediaOn() ? startSession() : null;
+  if (stopSession) return;
+  waiting = waiting.filter((turn) => turn.text);
+  if (!analysing) status.textContent = '';
 }
 
 export function startLive() {
-  session += 1;
+  // Turned on for the demo, where nothing is sent. Sending needs its own click.
+  turnOffMedia();
+  conversation += 1;
   history = [{ role: 'assistant', words: GREETING }];
+  waiting = [];
+  analysing = false;
   clearPanels();
   addLine({ speaker: 'HelenAI', words: GREETING });
   status.textContent = '';
-  setBusy(false);
-  showRecordButton();
+  setWriting(true);
   form.hidden = false;
 }
 
 export function leaveLive() {
-  session += 1;
-  recording?.stop();
+  if (form.hidden) return;
+  conversation += 1;
+  turnOffMedia();
   form.hidden = true;
 }
 
-/** @param {(error: Error) => void} onFailure called when the service stops answering */
-export function setUpLive(onFailure) {
-  reportFailure = onFailure;
+/**
+ * @param {object} events
+ * @param {(error: Error) => void} events.onFailure the service stopped answering
+ * @param {() => void} events.onTimeUp the session reached its time limit
+ */
+export function setUpLive(events) {
+  handlers = events;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const text = input.value.trim();
-    if (text && !sendButton.disabled) send({ text, image: takePicture() });
+    if (!text || sendButton.disabled) return;
+    setWriting(false);
+    enqueue({ text, image: takePicture() });
   });
-  recordButton.addEventListener('click', recordAnswer);
-  document.addEventListener('mediachange', showRecordButton);
+  document.addEventListener('mediachange', followMedia);
 }
