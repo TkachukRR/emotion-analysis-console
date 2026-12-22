@@ -83,7 +83,9 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `styles.css`: layout, panels, motion
 - `js/sample-session.js`: the scripted lines and scores
 - `js/main.js`: chooses between the live AI and the demo
-- `js/live.js`, `js/countdown.js`, `js/service.js`: the live conversation, its time limit and calls to the proxy
+- `js/live.js`: the live conversation on the page
+- `js/conversation.js`, `js/service.js`: the queue of answers with their history, and calls to the proxy
+- `js/live-session.js`, `js/countdown.js`: what runs while the camera or the microphone is on, and its time limit
 - `js/face.js`: face scores in the browser
 - `js/listener.js`, `js/speech-detector.js`, `js/capture-worklet.js`, `js/wav.js`: finding phrases in the microphone's sound and turning them into WAV
 - `js/playback.js`: the demo: play, pause, restart
@@ -92,7 +94,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `js/i18n.js`, `js/i18n/`: the language switch and the translations; the English text is the key
 - `js/correlation.js`: the correlation chart; its state corner follows the strongest emotion, the other three belong to sample panels
 - `js/motion.js`: how the previous scores fade
-- `js/media.js`: camera and microphone
+- `js/media.js`, `js/waveform.js`: camera and microphone, and the drawn sound
 
 ## Quality checks
 

@@ -23,7 +23,7 @@ function pageTexts() {
 /** Every sentence in quotes in the scripts that show texts. */
 function scriptTexts() {
   const scripts = readdirSync(new URL('../js/', import.meta.url)).filter((name) =>
-    ['live.js', 'main.js', 'media.js', 'playback.js'].includes(name),
+    ['live.js', 'live-session.js', 'main.js', 'media.js', 'playback.js'].includes(name),
   );
   return scripts.flatMap((name) =>
     [...read(`js/${name}`).matchAll(/'([A-Z1][^'\n]*[ …][^'\n]*)'/g)]

@@ -1,10 +1,12 @@
-// Live camera preview and microphone waveform. Both start only after a click,
+// The camera and the microphone. Both start only after a click,
 // so the browser's permission prompt never appears without an explanation.
 
 import { setText } from './i18n.js';
+import { showWaveform } from './waveform.js';
+
+const PICTURE_WIDTH = 384;
 
 const video = document.getElementById('videoElement');
-const canvas = document.getElementById('visualizer');
 const startBox = document.getElementById('mediaStart');
 const onButton = document.getElementById('mediaOn');
 const offButton = document.getElementById('mediaOff');
@@ -14,9 +16,8 @@ const audioStatus = document.getElementById('audioStatus');
 
 let streams = [];
 let microphone = null;
-let audioContext = null;
-let frame = 0;
-let attempt = 0;
+let hideWaveform = null;
+let attempt = 0; // the page may move on while the browser asks for permission
 
 async function startCamera() {
   try {
@@ -41,13 +42,8 @@ async function startMicrophone() {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { autoGainControl: false } });
     streams.push(stream);
     microphone = stream;
-    audioContext = new AudioContext();
-    const analyser = audioContext.createAnalyser();
-    analyser.fftSize = 2048;
-    audioContext.createMediaStreamSource(stream).connect(analyser);
-    canvas.hidden = false;
+    hideWaveform = showWaveform(stream);
     audioHint.hidden = true;
-    drawWaveform(analyser);
     return true;
   } catch (err) {
     console.warn('Microphone unavailable:', err);
@@ -59,33 +55,6 @@ async function startMicrophone() {
     return false;
   }
 }
-
-function drawWaveform(analyser) {
-  const ctx = canvas.getContext('2d');
-  const samples = new Uint8Array(analyser.fftSize);
-  const ratio = window.devicePixelRatio || 1;
-
-  function draw() {
-    frame = requestAnimationFrame(draw);
-    analyser.getByteTimeDomainData(samples);
-
-    // The box changes size with the layout; setting the size also clears it.
-    const width = (canvas.width = canvas.clientWidth * ratio);
-    const height = (canvas.height = canvas.clientHeight * ratio);
-
-    ctx.lineWidth = 2 * ratio;
-    ctx.strokeStyle = '#3C3E4B';
-    ctx.beginPath();
-    samples.forEach((sample, i) => {
-      ctx.lineTo((i / (samples.length - 1)) * width, (sample / 255) * height);
-    });
-    ctx.stroke();
-  }
-
-  draw();
-}
-
-const PICTURE_WIDTH = 384;
 
 /** The microphone's stream while it is on, otherwise null. */
 export const microphoneStream = () => microphone;
@@ -116,7 +85,6 @@ async function turnOn() {
   const camera = await startCamera();
   const sound = await startMicrophone();
   onButton.disabled = false;
-  // The page left this state while the browser was asking for permission.
   if (current !== attempt) return turnOffMedia();
 
   startBox.hidden = camera;
@@ -131,16 +99,14 @@ export function turnOffMedia() {
   attempt += 1;
   if (!streams.length) return;
   const hadFocus = document.activeElement === offButton;
-  cancelAnimationFrame(frame);
   for (const stream of streams) stream.getTracks().forEach((track) => track.stop());
   streams = [];
   microphone = null;
-  audioContext?.close();
-  audioContext = null;
+  hideWaveform?.();
+  hideWaveform = null;
 
   video.srcObject = null;
   video.hidden = true;
-  canvas.hidden = true;
   audioHint.hidden = false;
   videoStatus.textContent = '';
   audioStatus.textContent = '';
