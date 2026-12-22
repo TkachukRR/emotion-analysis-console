@@ -6,12 +6,14 @@ Front-end of a console for real-time emotion analysis during a conversation with
 
 I built this front-end. Later an acquaintance connected it to voice and video emotion-recognition models. This repository contains the UI only: the camera and microphone streams are live, while the emotion scores, profiles and chat transcript are static sample values in the HTML.
 
-**Live demo:** https://tkachukrr.github.io/emotion-analysis-console/ (the browser asks for camera and microphone access)
+**Live demo:** https://tkachukrr.github.io/emotion-analysis-console/ (camera and microphone are optional and start only from a button)
 
 ## Features
 
+- **Camera and microphone on request**: nothing starts until you press "Turn on camera and microphone"; the streams stay in the browser and "Turn off" stops them.
 - **Live camera preview** via `navigator.mediaDevices.getUserMedia({ video: true })`. Without a camera, or when access is denied, the box says so instead of staying empty; the same goes for the microphone.
 - **Live voice waveform**: the microphone stream goes through the Web Audio API (`AnalyserNode`) and is drawn on a `<canvas>` with `requestAnimationFrame`.
+- **Clear scores**: a "Sample data" label, a percentage on every bar and a legend; colour marks the two highest scores of a list (green for the patient, red for the AI therapist).
 - **Emotion panels** with progress bars: facial, voice and text state emotions, state emotions (median) and trait emotions.
 - **Personality Profile** and **Character** panels.
 - **Emotions & Traits Correlation** chart drawn on `<canvas>`.
@@ -47,11 +49,11 @@ No build step. Serve the folder with any static server (camera and microphone ne
 npx serve .      # or: python3 -m http.server
 ```
 
-Open the printed URL and allow camera and microphone access.
+Open the printed URL; camera and microphone are optional.
 
 ## Quality checks
 
-`.github/workflows/quality.yml` runs on every pull request and push to `main`: a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so the audits see the "unavailable" messages.
+`.github/workflows/quality.yml` runs on every pull request and push to `main`: a gitleaks secret scan, Lighthouse CI (3 runs, accessibility at least 0.95, best practices and SEO at least 0.9) and pa11y-ci (WCAG 2.2 AA with axe and HTML_CodeSniffer). Headless Chrome has no camera or microphone, so pa11y also presses the start button and checks the "unavailable" messages.
 
 ## Architecture decisions
 
