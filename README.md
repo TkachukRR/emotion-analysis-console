@@ -79,7 +79,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 
 ## Code map
 
-- `index.html`: the page, holding the last step of the sample session, so it is complete without JavaScript
+- `index.html`: the page, holding the last step of the sample session, so it is complete without JavaScript; a test compares it with `js/sample-session.js`
 - `styles.css`: layout, panels, motion
 - `js/sample-session.js`: the scripted lines and scores
 - `js/main.js`: chooses between the live AI and the demo
@@ -89,7 +89,7 @@ Open the printed URL; camera and microphone are optional. On `localhost` the pag
 - `js/face.js`: face scores in the browser
 - `js/listener.js`, `js/speech-detector.js`, `js/capture-worklet.js`, `js/wav.js`: finding phrases in the microphone's sound and turning them into WAV
 - `js/playback.js`: the demo: play, pause, restart
-- `js/panels.js`: the transcript and score panels
+- `js/panels.js`, `js/scores.js`: the transcript and score panels, and what is calculated for them
 - `api/`: the proxy
 - `js/i18n.js`, `js/i18n/`: the language switch and the translations; the English text is the key
 - `js/correlation.js`: the correlation chart; its state corner follows the strongest emotion, the other three belong to sample panels

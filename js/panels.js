@@ -4,26 +4,11 @@
 import { drawCorrelation } from './correlation.js';
 import { setText } from './i18n.js';
 import { FADE, fadeKeyframes, reducedMotion, VISIBLE_CHANGE } from './motion.js';
+import { highlighted, stateScores } from './scores.js';
 
 const EMOTIONS = 8;
 
 const chat = document.querySelector('.chat');
-
-/** The middle value; with two sources their average, with one the source itself. */
-function median(values) {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = sorted.length / 2;
-  return sorted.length % 2
-    ? sorted[Math.floor(middle)]
-    : Math.round((sorted[middle - 1] + sorted[middle]) / 2);
-}
-
-/** Each state emotion is the median of the sources that were there to judge. */
-function stateScores({ facial, voice, text }) {
-  const sources = [facial, voice, text].filter(Boolean);
-  if (!sources.length) return null;
-  return sources[0].map((_, i) => median(sources.map((source) => source[i])));
-}
 
 const bars = new WeakMap(); // row → { score, previous, mark }
 
@@ -60,10 +45,10 @@ function showChange(row, score) {
 
 /** `null` means there is nothing to show: empty bars and a dash. */
 function showScores(panel, scores) {
-  const secondHighest = scores && [...scores].sort((a, b) => b - a)[1];
+  const accents = scores ? highlighted(scores) : [];
   document.querySelectorAll(`.indicators.${panel} .result`).forEach((row, i) => {
     showChange(row, scores && scores[i]);
-    row.classList.toggle('result--accent', Boolean(scores) && scores[i] >= secondHighest);
+    row.classList.toggle('result--accent', Boolean(accents[i]));
     row.querySelector('.progress').style.width = scores ? `${scores[i]}%` : '0';
     row.querySelector('.value').textContent = scores ? `${scores[i]}%` : '–';
   });
